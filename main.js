@@ -131,6 +131,10 @@ function showScreen(screenId) {
 }
 
 function startIntro() {
+    const video = document.getElementById("game-video");
+    video.play().catch(error => {
+        console.error("Não foi possível reproduzir o vídeo do jogo:", error);
+    });
     showScreen("intro");
 }
 
