@@ -46,6 +46,46 @@ body {
     pointer-events: none;
 }
 
+body.video-intro-active .game-video {
+    z-index: 2;
+    opacity: 1;
+}
+
+body.video-intro-active .topbar,
+body.video-intro-active footer {
+    display: none;
+}
+
+body.video-intro-active #game {
+    position: relative;
+    z-index: 3;
+    min-height: 100vh;
+}
+
+.video-intro-screen {
+    text-align: center;
+}
+
+.video-intro-prompt {
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    padding: 32px;
+    border: 1px solid #4da3ff66;
+    border-radius: 18px;
+    background: #071426cc;
+    backdrop-filter: blur(8px);
+}
+
+.video-intro-prompt h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 5vw, 42px);
+}
+
+.video-intro-prompt p {
+    color: var(--muted);
+}
+
 .topbar, #game, footer {
     position: relative;
     z-index: 1;

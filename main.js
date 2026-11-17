@@ -1,6 +1,6 @@
 
 // ==========================================
-// NanoMedice - SISTEMA PRINCIPAL DO JOGO
+// NanoMedic - SISTEMA PRINCIPAL DO JOGO
 // ==========================================
 
 const questions = [
@@ -314,7 +314,7 @@ let currentQuestion = 0;
 let answers = {};
 let displayedOptions = {};
 let currentSelection = null;
-let consecutiveErrors = 0;
+let totalErrors = 0;
 let totalCorrect = 0;
 let robotResponseTimer;
 let robotTipPinned = false;
@@ -333,11 +333,36 @@ function showScreen(screenId) {
 }
 
 function startIntro() {
-    const video = document.getElementById("game-video");
-    video.play().catch(error => {
-        console.error("Não foi possível reproduzir o vídeo do jogo:", error);
-    });
     showScreen("intro");
+}
+
+function finishVideoIntro() {
+    if (!document.body.classList.contains("video-intro-active")) return;
+
+    document.body.classList.remove("video-intro-active");
+    document.getElementById("game-video").pause();
+    showScreen("menu");
+}
+
+function initializeVideoIntro() {
+    const video = document.getElementById("game-video");
+
+    document.body.classList.add("video-intro-active");
+    document.getElementById("skip-video-intro").addEventListener(
+        "click",
+        finishVideoIntro
+    );
+    document.addEventListener("pointerdown", finishVideoIntro);
+    document.addEventListener("keydown", finishVideoIntro);
+    video.addEventListener("ended", finishVideoIntro);
+    video.addEventListener("error", () => {
+        console.error("Não foi possível carregar o vídeo de introdução.");
+        finishVideoIntro();
+    });
+
+    video.play().catch(error => {
+        console.error("Não foi possível reproduzir o vídeo de introdução:", error);
+    });
 }
 
 function beginGame() {
@@ -348,7 +373,7 @@ function beginGame() {
     currentQuestion = 0;
     answers = {};
     displayedOptions = {};
-    consecutiveErrors = 0;
+    totalErrors = 0;
     totalCorrect = 0;
 
     showScreen("quiz");
@@ -416,13 +441,11 @@ function hideScenePopups() {
 
 function calculateStats(throughIndex = questions.length - 1) {
     totalCorrect = 0;
-    consecutiveErrors = 0;
 
     for (let i = 0; i <= throughIndex; i++) {
         const selectedId = answers[i];
 
         if (!selectedId) {
-            consecutiveErrors = 0;
             continue;
         }
 
@@ -432,9 +455,6 @@ function calculateStats(throughIndex = questions.length - 1) {
 
         if (selected && selected.correct) {
             totalCorrect++;
-            consecutiveErrors = 0;
-        } else {
-            consecutiveErrors++;
         }
     }
 }
@@ -516,7 +536,7 @@ function renderQuestion(revisit = false) {
         `Acertos: ${totalCorrect}`;
 
     document.getElementById("mistakes").textContent =
-        `Erros seguidos: ${consecutiveErrors}/3`;
+        `Erros: ${totalErrors}/3`;
 
     const answerArea = document.getElementById("answers");
 
@@ -571,6 +591,11 @@ function selectAnswer(optionId) {
     const selectedOption = questions[currentQuestion].options.find(
         option => option.id === optionId
     );
+    if (!selectedOption.correct) {
+        totalErrors++;
+        document.getElementById("mistakes").textContent =
+            `Erros: ${totalErrors}/3`;
+    }
     const responseClass = selectedOption.correct ? "robot-happy" : "robot-sad";
 
     robot.classList.remove("robot-happy", "robot-sad");
@@ -583,8 +608,8 @@ function selectAnswer(optionId) {
     }, 1000);
     showAnswerEffect(selectedOption.correct);
 
-    // Três erros consecutivos encerram a missão.
-    if (consecutiveErrors >= 3) {
+    // Três erros no total encerram a missão.
+    if (totalErrors >= 3) {
         showGameOver();
         return;
     }
@@ -656,7 +681,7 @@ function nextQuestion() {
 
     calculateStats(currentQuestion);
 
-    if (consecutiveErrors >= 3) {
+    if (totalErrors >= 3) {
         showGameOver();
         return;
     }
@@ -751,7 +776,7 @@ function restartGame() {
     answers = {};
     displayedOptions = {};
     currentSelection = null;
-    consecutiveErrors = 0;
+    totalErrors = 0;
     totalCorrect = 0;
 
     startIntro();
@@ -820,3 +845,4 @@ function initializeSceneInteractions() {
 }
 
 initializeSceneInteractions();
+initializeVideoIntro();

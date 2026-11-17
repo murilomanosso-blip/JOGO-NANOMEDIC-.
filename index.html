@@ -5,23 +5,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#071426">
-    <title>NanoMedice - O Futuro Está em Suas Mãos</title>
+    <title>NanoMedic - O Futuro Está em Suas Mãos</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <video id="game-video" class="game-video" src="assets/intro.mp4" loop playsinline preload="none" aria-hidden="true"></video>
+    <video id="game-video" class="game-video" src="assets/intro.mp4" muted playsinline preload="none" aria-hidden="true"></video>
     <div class="background-effects"></div>
 
     <header class="topbar">
-        <div class="logo">Nano<span>Medice</span></div>
+        <div class="logo">Nano<span>Medic</span></div>
         <div class="subtitle">TECNOLOGIA E SAÚDE</div>
     </header>
 
     <main id="game">
 
+        <section id="video-intro" class="screen video-intro-screen active">
+            <div class="video-intro-prompt">
+                <div class="tag">NANOMEDIC • 2050</div>
+                <h1>O FUTURO ESTÁ EM SUAS MÃOS</h1>
+                <button class="primary-btn" id="skip-video-intro" type="button">
+                    PULAR INTRODUÇÃO
+                </button>
+                <p>Pressione qualquer tecla ou toque na tela para continuar.</p>
+            </div>
+        </section>
+
         <!-- MENU INICIAL -->
-        <section id="menu" class="screen active">
+        <section id="menu" class="screen">
             <div class="menu-city" aria-hidden="true">
                 <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
                     <path d="M0 365h1200v95H0z" fill="#08182b"/>
@@ -37,7 +48,7 @@
                 <div class="hero-layout">
                     <div class="hero-copy">
                         <div class="tag">ANO 2050 • UMA NOVA ERA</div>
-                        <h1>Nano<span>Medice</span></h1>
+                        <h1>Nano<span>Medic</span></h1>
                         <h2>O FUTURO ESTÁ EM SUAS MÃOS</h2>
                         <p>
                             A tecnologia pode salvar a humanidade.
@@ -93,7 +104,7 @@
                     <li>Cada fase possui 3 alternativas.</li>
                     <li>Apenas uma alternativa é a mais responsável.</li>
                     <li>Você pode voltar e revisar suas respostas.</li>
-                    <li>Três erros consecutivos causam Game Over.</li>
+                    <li>Três erros no total causam Game Over.</li>
                     <li>Seu desempenho determina o final.</li>
                 </ul>
                 <button class="primary-btn" onclick="startIntro()">ENTENDI, COMEÇAR</button>
@@ -161,7 +172,7 @@
                 </div>
                 <div class="stats">
                     <span id="score">Acertos: 0</span>
-                    <span id="mistakes">Erros seguidos: 0/3</span>
+                    <span id="mistakes">Erros: 0/3</span>
                 </div>
             </div>
 
@@ -319,7 +330,7 @@
                 <div class="tag">SISTEMA NEXUS INTERROMPIDO</div>
                 <h1 class="danger">GAME OVER</h1>
                 <p>
-                    Você cometeu três erros consecutivos.
+                    Você cometeu três erros.
                     Suas decisões colocaram a segurança dos
                     pacientes em risco e a NEXUS encerrou sua missão.
                 </p>
@@ -339,7 +350,7 @@
         <!-- CRÉDITOS -->
         <section id="credits" class="screen">
             <div class="panel ending-panel">
-                <div class="tag">PROJETO NANOMEDICE</div>
+                <div class="tag">PROJETO NANOMEDIC</div>
                 <h1>CRÉDITOS</h1>
                 <p><strong>Desenvolvimento:</strong><br>DIEGO ALENCAR E MURILO MANOSSO</p>
                 <p><strong>História e conceito:</strong><br>Tecnologia e Saúde</p>
@@ -361,7 +372,7 @@
     </main>
 
     <footer>
-        NanoMedice © 2050 | NEXUS TECHNOLOGIES
+        NanoMedic © 2050 | NEXUS TECHNOLOGIES
     </footer>
 
     <script src="main.js"></script>
