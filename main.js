@@ -334,6 +334,11 @@ function showScreen(screenId) {
 
 function startIntro() {
     showScreen("intro");
+    const video = document.getElementById("story-intro-video");
+    video.currentTime = 0;
+    video.play().catch(error => {
+        console.error("Não foi possível reproduzir o vídeo da introdução:", error);
+    });
 }
 
 function finishVideoIntro() {
@@ -357,7 +362,6 @@ function initializeVideoIntro() {
     video.addEventListener("ended", finishVideoIntro);
     video.addEventListener("error", () => {
         console.error("Não foi possível carregar o vídeo de introdução.");
-        finishVideoIntro();
     });
 
     video.play().catch(error => {
@@ -366,6 +370,7 @@ function initializeVideoIntro() {
 }
 
 function beginGame() {
+    document.getElementById("story-intro-video").pause();
     clearTimeout(robotResponseTimer);
     robotResponseTimer = undefined;
     document.querySelector(".robot").classList.remove("robot-happy", "robot-sad");

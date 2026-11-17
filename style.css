@@ -86,6 +86,16 @@ body.video-intro-active #game {
     color: var(--muted);
 }
 
+.story-intro-video {
+    display: block;
+    width: 100%;
+    max-height: min(55vh, 420px);
+    margin: 0 auto 20px;
+    border: 1px solid #4da3ff66;
+    border-radius: 12px;
+    background: #000;
+}
+
 .topbar, #game, footer {
     position: relative;
     z-index: 1;

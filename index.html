@@ -10,7 +10,7 @@
 </head>
 <body>
 
-    <video id="game-video" class="game-video" src="assets/intro.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+    <video id="game-video" class="game-video" src="assets/intro.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
     <div class="background-effects"></div>
 
     <header class="topbar">
@@ -117,6 +117,9 @@
             <div class="panel intro-panel">
                 <div class="tag">CAPÍTULO ZERO • 2050</div>
                 <h2>O começo de uma nova era</h2>
+                <video id="story-intro-video" class="story-intro-video"
+                    src="assets/intro.mp4" controls playsinline preload="metadata"
+                    aria-label="Vídeo de introdução do jogo"></video>
                 <div class="intro-scenes">
                     <article class="intro-scene-card">
                         <svg class="intro-scene-art" viewBox="0 0 180 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
