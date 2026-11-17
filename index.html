@@ -114,22 +114,51 @@
                 <div class="progress-bar" id="progress"></div>
             </div>
 
-            <div class="panel">
-                <div id="phase-number" class="tag">FASE 01 / 10</div>
-                <h2 id="question-title"></h2>
-                <p id="question-story"></p>
+            <div class="panel mission-panel">
+                <figure class="mission-scene" id="mission-scene" role="img" aria-label="">
+                    <div class="scene-grid"></div>
+                    <div class="scene-heading">
+                        <span>SIMULAÇÃO NEXUS</span>
+                        <strong id="scene-label"></strong>
+                    </div>
+                    <div class="scene-orbit orbit-left" id="scene-icon-primary" aria-hidden="true">✚</div>
+                    <div class="scene-orbit orbit-right" id="scene-icon-secondary" aria-hidden="true">◉</div>
+                    <div class="scene-hologram" aria-hidden="true">
+                        <span class="hologram-dot"></span>
+                        <span id="scene-technology"></span>
+                        <span class="hologram-bars"><i></i><i></i><i></i><i></i><i></i></span>
+                    </div>
+                    <div class="robot" aria-hidden="true">
+                        <span class="robot-aerial"></span>
+                        <span class="robot-head"><i></i><i></i></span>
+                        <span class="robot-neck"></span>
+                        <span class="robot-body"><i></i></span>
+                        <span class="robot-arm robot-arm-left"></span>
+                        <span class="robot-arm robot-arm-right"></span>
+                        <span class="robot-leg robot-leg-left"></span>
+                        <span class="robot-leg robot-leg-right"></span>
+                    </div>
+                    <div class="scene-floor" aria-hidden="true"></div>
+                    <figcaption><span></span>TECNOLOGIA A SERVIÇO DA VIDA</figcaption>
+                </figure>
 
-                <div id="answers" class="answers"></div>
+                <div class="mission-content">
+                    <div id="phase-number" class="tag">FASE 01 / 10</div>
+                    <h2 id="question-title"></h2>
+                    <p id="question-story"></p>
 
-                <div id="feedback" class="feedback" aria-live="polite"></div>
+                    <div id="answers" class="answers"></div>
 
-                <div class="navigation">
-                    <button class="secondary-btn" id="back-btn" onclick="previousQuestion()">
-                        ← VOLTAR
-                    </button>
-                    <button class="primary-btn" id="next-btn" onclick="nextQuestion()" disabled>
-                        PRÓXIMA →
-                    </button>
+                    <div id="feedback" class="feedback" aria-live="polite"></div>
+
+                    <div class="navigation">
+                        <button class="secondary-btn" id="back-btn" onclick="previousQuestion()">
+                            ← VOLTAR
+                        </button>
+                        <button class="primary-btn" id="next-btn" onclick="nextQuestion()" disabled>
+                            PRÓXIMA →
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>

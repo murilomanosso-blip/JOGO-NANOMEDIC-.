@@ -95,6 +95,10 @@ body {
     display: block;
 }
 
+#quiz.screen {
+    max-width: 1050px;
+}
+
 @keyframes appear {
     from { opacity: 0; transform: translateY(15px); }
     to { opacity: 1; transform: translateY(0); }
@@ -320,15 +324,354 @@ button:disabled {
     box-shadow: 0 0 15px var(--blue);
 }
 
+.mission-panel {
+    display: grid;
+    grid-template-columns: minmax(240px, .82fr) minmax(0, 1.18fr);
+    gap: clamp(24px, 4vw, 42px);
+    align-items: center;
+    padding: clamp(18px, 3vw, 30px);
+}
+
+.mission-scene {
+    --scene-light: #4da3ff;
+    --scene-deep: #102b4d;
+    position: relative;
+    display: flex;
+    min-height: 440px;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 22px 18px 18px;
+    border: 1px solid #4da3ff55;
+    border-radius: 14px;
+    background:
+        radial-gradient(ellipse at 50% 62%, color-mix(in srgb, var(--scene-light) 25%, transparent), transparent 48%),
+        linear-gradient(155deg, #10243a, var(--scene-deep) 60%, #071321);
+    box-shadow: inset 0 0 45px #02091388, 0 0 28px color-mix(in srgb, var(--scene-light) 16%, transparent);
+}
+
+.mission-scene[data-phase="2"],
+.mission-scene[data-phase="7"] {
+    --scene-light: #49e0c1;
+    --scene-deep: #103c47;
+}
+
+.mission-scene[data-phase="3"],
+.mission-scene[data-phase="10"] {
+    --scene-light: #bc8cff;
+    --scene-deep: #28224e;
+}
+
+.mission-scene[data-phase="4"],
+.mission-scene[data-phase="9"] {
+    --scene-light: #ffca70;
+    --scene-deep: #47321f;
+}
+
+.mission-scene[data-phase="5"],
+.mission-scene[data-phase="8"] {
+    --scene-light: #67d5ff;
+    --scene-deep: #12364d;
+}
+
+.mission-scene[data-phase="6"] {
+    --scene-light: #ff7b88;
+    --scene-deep: #482433;
+}
+
+.scene-grid {
+    position: absolute;
+    z-index: -1;
+    inset: 30% -20% -15%;
+    opacity: .28;
+    background-image:
+        linear-gradient(color-mix(in srgb, var(--scene-light) 55%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--scene-light) 55%, transparent) 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: linear-gradient(transparent, #000 30%);
+    transform: perspective(160px) rotateX(38deg);
+    transform-origin: top;
+    animation: grid-drift 8s linear infinite;
+}
+
+.scene-heading {
+    z-index: 2;
+    display: grid;
+    gap: 7px;
+    color: #a9c5df;
+    font: 9px 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+}
+
+.scene-heading strong {
+    color: var(--scene-light);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.scene-orbit {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    color: var(--scene-light);
+    font-size: 23px;
+    border: 1px solid color-mix(in srgb, var(--scene-light) 65%, transparent);
+    border-radius: 12px;
+    background: #071426bb;
+    box-shadow: 0 0 20px color-mix(in srgb, var(--scene-light) 35%, transparent);
+    animation: float-tech 3.2s ease-in-out infinite;
+}
+
+.orbit-left {
+    top: 34%;
+    left: 10%;
+}
+
+.orbit-right {
+    top: 48%;
+    right: 9%;
+    animation-delay: -1.6s;
+}
+
+.scene-hologram {
+    position: absolute;
+    z-index: 2;
+    top: 25%;
+    right: 7%;
+    display: grid;
+    width: 110px;
+    gap: 8px;
+    padding: 10px;
+    color: var(--scene-light);
+    font: 7px 'Orbitron', sans-serif;
+    letter-spacing: .7px;
+    border: 1px solid color-mix(in srgb, var(--scene-light) 60%, transparent);
+    border-radius: 7px;
+    background: #091a2dcc;
+    transform: perspective(300px) rotateY(-12deg);
+    animation: hologram-flicker 4s steps(1, end) infinite;
+}
+
+.hologram-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--scene-light);
+    box-shadow: 0 0 9px var(--scene-light);
+    animation: signal-pulse 1.2s ease-in-out infinite;
+}
+
+.hologram-bars {
+    display: flex;
+    height: 18px;
+    align-items: end;
+    gap: 4px;
+}
+
+.hologram-bars i {
+    width: 8px;
+    height: 45%;
+    background: color-mix(in srgb, var(--scene-light) 75%, transparent);
+    animation: data-bars .8s ease-in-out infinite alternate;
+}
+
+.hologram-bars i:nth-child(2) { height: 85%; animation-delay: -.3s; }
+.hologram-bars i:nth-child(3) { height: 60%; animation-delay: -.6s; }
+.hologram-bars i:nth-child(4) { height: 100%; animation-delay: -.2s; }
+.hologram-bars i:nth-child(5) { height: 35%; animation-delay: -.5s; }
+
+.robot {
+    position: absolute;
+    z-index: 1;
+    bottom: 42px;
+    left: 50%;
+    width: 138px;
+    height: 253px;
+    transform: translateX(-50%);
+    animation: robot-hover 3.6s ease-in-out infinite;
+}
+
+.robot-head,
+.robot-body,
+.robot-arm,
+.robot-leg,
+.robot-neck {
+    position: absolute;
+    display: block;
+    border: 2px solid #8cc9ee;
+    background: linear-gradient(145deg, #e1f4ff, #78a8c9 48%, #315474);
+    box-shadow: inset -7px -8px 12px #16365377, 0 0 16px color-mix(in srgb, var(--scene-light) 35%, transparent);
+}
+
+.robot-head {
+    top: 26px;
+    left: 35px;
+    width: 68px;
+    height: 54px;
+    border-radius: 18px 18px 14px 14px;
+}
+
+.robot-head::before {
+    position: absolute;
+    top: -13px;
+    left: 30px;
+    width: 5px;
+    height: 12px;
+    content: "";
+    background: #8cc9ee;
+}
+
+.robot-aerial {
+    position: absolute;
+    top: 5px;
+    left: 63px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--scene-light);
+    box-shadow: 0 0 14px 4px var(--scene-light);
+    animation: signal-pulse 1.4s ease-in-out infinite;
+}
+
+.robot-head i {
+    position: absolute;
+    top: 23px;
+    left: 15px;
+    width: 9px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--scene-light);
+    box-shadow: 0 0 9px var(--scene-light);
+    animation: signal-pulse 2s ease-in-out infinite;
+}
+
+.robot-head i + i {
+    left: 42px;
+    animation-delay: -.7s;
+}
+
+.robot-neck {
+    top: 78px;
+    left: 59px;
+    width: 20px;
+    height: 16px;
+    border-width: 1px;
+    border-radius: 4px;
+}
+
+.robot-body {
+    top: 91px;
+    left: 25px;
+    width: 88px;
+    height: 87px;
+    border-radius: 22px 22px 16px 16px;
+}
+
+.robot-body i {
+    position: absolute;
+    top: 24px;
+    left: 30px;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--scene-light);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--scene-light) 35%, #10243a);
+    box-shadow: 0 0 17px var(--scene-light);
+    animation: signal-pulse 1.8s ease-in-out infinite;
+}
+
+.robot-arm {
+    top: 101px;
+    width: 22px;
+    height: 74px;
+    border-radius: 14px;
+    transform-origin: 50% 12px;
+}
+
+.robot-arm-left {
+    left: 12px;
+    transform: rotate(12deg);
+    animation: robot-wave-left 3.6s ease-in-out infinite;
+}
+
+.robot-arm-right {
+    right: 10px;
+    transform: rotate(-12deg);
+    animation: robot-wave-right 3.6s ease-in-out infinite;
+}
+
+.robot-leg {
+    top: 171px;
+    width: 27px;
+    height: 64px;
+    border-radius: 8px 8px 14px 14px;
+}
+
+.robot-leg-left { left: 37px; transform: rotate(3deg); }
+.robot-leg-right { right: 36px; transform: rotate(-3deg); }
+
+.scene-floor {
+    position: absolute;
+    bottom: 39px;
+    left: 50%;
+    width: 190px;
+    height: 24px;
+    border: 1px solid color-mix(in srgb, var(--scene-light) 65%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--scene-light) 10%, transparent);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--scene-light) 35%, transparent);
+    transform: translateX(-50%);
+    animation: floor-pulse 3.6s ease-in-out infinite;
+}
+
+.mission-scene figcaption {
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #a9c5df;
+    font: 8px 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+}
+
+.mission-scene figcaption span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--scene-light);
+    box-shadow: 0 0 10px var(--scene-light);
+}
+
+.mission-content {
+    min-width: 0;
+}
+
+.mission-content .tag {
+    margin-bottom: 12px;
+}
+
+.mission-content h2 {
+    margin-bottom: 12px;
+}
+
+.mission-content p {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
 .answers {
     display: grid;
-    gap: 13px;
-    margin: 25px 0;
+    gap: 9px;
+    margin: 17px 0;
 }
 
 .answer {
     width: 100%;
-    padding: 18px;
+    padding: 12px 14px;
     text-align: left;
     color: var(--text);
     background: #10223c;
@@ -385,6 +728,51 @@ button:disabled {
     max-width: none;
     flex: 1;
     margin: 0;
+}
+
+@keyframes grid-drift {
+    to { background-position: 0 30px; }
+}
+
+@keyframes float-tech {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+@keyframes hologram-flicker {
+    0%, 92%, 100% { opacity: 1; }
+    93% { opacity: .65; }
+    95% { opacity: .9; }
+    97% { opacity: .7; }
+}
+
+@keyframes signal-pulse {
+    0%, 100% { opacity: .65; transform: scale(.9); }
+    50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes data-bars {
+    to { height: 20%; opacity: .55; }
+}
+
+@keyframes robot-hover {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+}
+
+@keyframes robot-wave-left {
+    0%, 100% { rotate: 0deg; }
+    50% { rotate: -9deg; }
+}
+
+@keyframes robot-wave-right {
+    0%, 100% { rotate: 0deg; }
+    50% { rotate: 9deg; }
+}
+
+@keyframes floor-pulse {
+    0%, 100% { opacity: .6; scale: .94; }
+    50% { opacity: 1; scale: 1.06; }
 }
 
 .ending-panel {
@@ -447,8 +835,32 @@ footer {
         font-size: 13px;
     }
 
+    .mission-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-scene {
+        min-height: 290px;
+    }
+
+    .robot {
+        transform: translateX(-50%) scale(.82);
+        transform-origin: bottom center;
+    }
+
     .hero {
         padding: 35px 5px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 850px) {
+    .mission-panel {
+        grid-template-columns: minmax(210px, .8fr) minmax(0, 1.2fr);
+        gap: 22px;
+    }
+
+    .mission-scene {
+        min-height: 410px;
     }
 }
 

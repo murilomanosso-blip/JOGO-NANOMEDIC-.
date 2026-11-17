@@ -7,6 +7,9 @@ const questions = [
 
 {
 title: "O diagnóstico da MED.AI",
+sceneLabel: "CENTRO DE DIAGNÓSTICO",
+sceneTechnology: "LEITURA BIOMÉTRICA",
+sceneIcons: ["✚", "◉"],
 story: "Um paciente chega ao hospital com sintomas desconhecidos. A inteligência artificial MED.AI apresenta um diagnóstico em segundos, mas o médico responsável desconfia do resultado. O paciente precisa de atendimento seguro.",
 options: [
 { id: "a", text: "Confiar totalmente na inteligência artificial e iniciar o tratamento imediatamente.", correct: false, feedback: "A IA pode cometer erros. Um diagnóstico sem avaliação adequada pode prejudicar o paciente." },
@@ -17,6 +20,9 @@ options: [
 
 {
 title: "A pulseira inteligente",
+sceneLabel: "LABORATÓRIO CONECTADO",
+sceneTechnology: "SINAL VITAL ATIVO",
+sceneIcons: ["♥", "⌁"],
 story: "A NEXUS lança uma pulseira que monitora batimentos cardíacos, sono e atividade física. A empresa pretende compartilhar os dados dos usuários com outras organizações sem explicar claramente a finalidade.",
 options: [
 { id: "a", text: "Compartilhar todos os dados automaticamente para acelerar as pesquisas.", correct: false, feedback: "Dados de saúde são sensíveis e precisam de proteção e autorização adequada." },
@@ -27,6 +33,9 @@ options: [
 
 {
 title: "Os robôs hospitalares",
+sceneLabel: "UNIDADE ROBÓTICA",
+sceneTechnology: "ASSISTENTE EM MOVIMENTO",
+sceneIcons: ["⚙", "✚"],
 story: "Um hospital pretende substituir parte dos profissionais por robôs para reduzir custos. Os equipamentos conseguem transportar medicamentos e acompanhar pacientes, mas não possuem a mesma capacidade de acolhimento humano.",
 options: [
 { id: "a", text: "Defender a colaboração entre robôs e profissionais de saúde.", correct: true, feedback: "Correto! A automação pode melhorar o atendimento sem eliminar o cuidado humano." },
@@ -37,6 +46,9 @@ options: [
 
 {
 title: "A inteligência artificial preditiva",
+sceneLabel: "LABORATÓRIO DE IA",
+sceneTechnology: "MODELO EM TESTE",
+sceneIcons: ["⌘", "⌁"],
 story: "A NEXUS desenvolve uma IA capaz de prever doenças antes dos primeiros sintomas. Entretanto, os testes mostram resultados incorretos em determinados grupos de pacientes.",
 options: [
 { id: "a", text: "Lançar imediatamente para garantir vantagem comercial.", correct: false, feedback: "Uma tecnologia médica sem validação suficiente pode colocar vidas em risco." },
@@ -47,6 +59,9 @@ options: [
 
 {
 title: "A saúde nas regiões afastadas",
+sceneLabel: "CENTRAL DE TELEMEDICINA",
+sceneTechnology: "CONEXÃO REMOTA",
+sceneIcons: ["⌖", "⌁"],
 story: "Você descobre que pequenas cidades não possuem hospitais especializados. A NEXUS pode criar um sistema de telemedicina para conectar pacientes a médicos de grandes centros.",
 options: [
 { id: "a", text: "Oferecer o sistema apenas para hospitais particulares.", correct: false, feedback: "Isso aumenta a desigualdade no acesso à saúde." },
@@ -57,6 +72,9 @@ options: [
 
 {
 title: "O vazamento de informações",
+sceneLabel: "CENTRO DE SEGURANÇA",
+sceneTechnology: "ALERTA DE DADOS",
+sceneIcons: ["⛨", "⌘"],
 story: "Um funcionário informa que dados médicos de milhares de pessoas foram expostos após um ataque hacker. A direção da empresa pede que o caso seja escondido para evitar prejuízos financeiros.",
 options: [
 { id: "a", text: "Apagar os registros do ataque e continuar as operações normalmente.", correct: false, feedback: "Esconder o incidente impede medidas de proteção e pode agravar os danos." },
@@ -67,6 +85,9 @@ options: [
 
 {
 title: "A dependência tecnológica",
+sceneLabel: "ESTAÇÃO DE BEM-ESTAR",
+sceneTechnology: "ACOMPANHAMENTO DIGITAL",
+sceneIcons: ["♥", "✚"],
 story: "Você percebe que muitos pacientes passaram a depender excessivamente de aplicativos de saúde. Alguns deixam de procurar médicos porque acreditam que o celular consegue resolver todos os problemas.",
 options: [
 { id: "a", text: "Criar campanhas educativas explicando os limites dos aplicativos e a importância do acompanhamento médico.", correct: true, feedback: "Correto! A educação digital ajuda a população a utilizar a tecnologia com consciência." },
@@ -77,6 +98,9 @@ options: [
 
 {
 title: "A desigualdade tecnológica",
+sceneLabel: "REDE DE ACESSO À SAÚDE",
+sceneTechnology: "TECNOLOGIA PARA TODOS",
+sceneIcons: ["⌖", "✚"],
 story: "A NEXUS desenvolve um equipamento capaz de detectar doenças rapidamente, mas seu preço é muito alto. Apenas pessoas com grande poder aquisitivo conseguem utilizá-lo.",
 options: [
 { id: "a", text: "Vender o equipamento somente para clínicas de luxo.", correct: false, feedback: "Essa decisão limita o acesso aos benefícios da inovação." },
@@ -87,6 +111,9 @@ options: [
 
 {
 title: "A decisão ética",
+sceneLabel: "SALA DE AUDITORIA",
+sceneTechnology: "ANÁLISE DE JUSTIÇA",
+sceneIcons: ["◎", "⚖"],
 story: "Um sistema de inteligência artificial começa a recomendar tratamentos diferentes para pacientes com condições semelhantes. A equipe descobre que os dados utilizados no treinamento podem conter preconceitos e distorções.",
 options: [
 { id: "a", text: "Manter o sistema funcionando porque ele já está gerando lucro.", correct: false, feedback: "Ignorar possíveis discriminações coloca pacientes em situação de risco." },
@@ -97,6 +124,9 @@ options: [
 
 {
 title: "O futuro da humanidade",
+sceneLabel: "NÚCLEO NEXUS",
+sceneTechnology: "SISTEMA GLOBAL",
+sceneIcons: ["✧", "⌘"],
 story: "O diretor da NEXUS apresenta o maior projeto da empresa: um sistema mundial de saúde inteligente. Ele promete transformar a medicina, mas exige que todas as decisões sejam controladas exclusivamente pela inteligência artificial.",
 options: [
 { id: "a", text: "Aprovar o projeto sem exigir supervisão, pois a IA é mais rápida que os humanos.", correct: false, feedback: "Velocidade não garante decisões seguras. A supervisão humana é indispensável." },
@@ -237,6 +267,17 @@ function renderQuestion(revisit = false) {
     document.getElementById("question-title").textContent = question.title;
 
     document.getElementById("question-story").textContent = question.story;
+
+    const scene = document.getElementById("mission-scene");
+    scene.dataset.phase = String(currentQuestion + 1);
+    scene.setAttribute(
+        "aria-label",
+        `Cena animada da fase ${currentQuestion + 1}: ${question.sceneLabel}, ${question.sceneTechnology}`
+    );
+    document.getElementById("scene-label").textContent = question.sceneLabel;
+    document.getElementById("scene-technology").textContent = question.sceneTechnology;
+    document.getElementById("scene-icon-primary").textContent = question.sceneIcons[0];
+    document.getElementById("scene-icon-secondary").textContent = question.sceneIcons[1];
 
     const progress = document.getElementById("progress");
 
