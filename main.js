@@ -10,6 +10,23 @@ title: "O diagnóstico da MED.AI",
 sceneLabel: "CENTRO DE DIAGNÓSTICO",
 sceneTechnology: "LEITURA BIOMÉTRICA",
 sceneIcons: ["✚", "◉"],
+curiosity: [
+    "A IA pode localizar padrões em exames, mas precisa de validação clínica e interpretação profissional.",
+    "A qualidade e a representatividade dos dados influenciam o desempenho de modelos de diagnóstico."
+],
+sceneArt: `<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="var(--scene-light)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M56 276V126a62 62 0 0 1 124 0v150M72 276V130a46 46 0 0 1 92 0v146" opacity=".65"/>
+        <path d="M88 276V144a30 30 0 0 1 60 0v132" opacity=".4"/>
+        <path d="M118 118v158m-15-158h30m-15-24v24" opacity=".8"/>
+        <path d="M73 174h94" class="art-scan-line"/>
+        <path d="M365 111h60v92h-60zM375 128h40m-40 12h26m-26 12h34" opacity=".65"/>
+        <path d="M382 181h26m-13-10v20" opacity=".9"/>
+        <circle cx="395" cy="235" r="20" opacity=".65"/>
+        <path d="M395 223v24m-9-12h18" opacity=".8"/>
+    </g>
+    <circle class="art-node" cx="118" cy="112" r="5" fill="var(--scene-light)"/>
+</svg>`,
 story: "Um paciente chega ao hospital com sintomas desconhecidos. A inteligência artificial MED.AI apresenta um diagnóstico em segundos, mas o médico responsável desconfia do resultado. O paciente precisa de atendimento seguro.",
 options: [
 { id: "a", text: "Confiar totalmente na inteligência artificial e iniciar o tratamento imediatamente.", correct: false, feedback: "A IA pode cometer erros. Um diagnóstico sem avaliação adequada pode prejudicar o paciente." },
@@ -23,6 +40,22 @@ title: "A pulseira inteligente",
 sceneLabel: "LABORATÓRIO CONECTADO",
 sceneTechnology: "SINAL VITAL ATIVO",
 sceneIcons: ["♥", "⌁"],
+curiosity: [
+    "Uma pulseira pode registrar sinais como frequência cardíaca, mas isso não equivale a um diagnóstico.",
+    "Dados de saúde precisam de finalidade clara e proteção adequada."
+],
+sceneArt: `<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="var(--scene-light)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M286 174c0-22 18-40 40-40h64c22 0 40 18 40 40v28c0 22-18 40-40 40h-64c-22 0-40-18-40-40z" opacity=".65"/>
+        <path d="M314 174v28m88-28v28M342 134v-18h32v18m-32 108v18h32v-18" opacity=".5"/>
+        <rect x="331" y="160" width="56" height="55" rx="10" fill="#071426cc"/>
+        <path d="M337 188h10l7-15 10 29 8-18 6 4h4" class="art-ecg"/>
+        <path d="M55 115h118m-118 18h76m-76 18h96" opacity=".35"/>
+        <circle cx="82" cy="221" r="28" opacity=".4"/>
+        <path d="M82 205v32m-11-16h22" opacity=".7"/>
+    </g>
+    <circle class="art-node" cx="426" cy="120" r="6" fill="var(--scene-light)"/>
+</svg>`,
 story: "A NEXUS lança uma pulseira que monitora batimentos cardíacos, sono e atividade física. A empresa pretende compartilhar os dados dos usuários com outras organizações sem explicar claramente a finalidade.",
 options: [
 { id: "a", text: "Compartilhar todos os dados automaticamente para acelerar as pesquisas.", correct: false, feedback: "Dados de saúde são sensíveis e precisam de proteção e autorização adequada." },
@@ -36,6 +69,25 @@ title: "Os robôs hospitalares",
 sceneLabel: "UNIDADE ROBÓTICA",
 sceneTechnology: "ASSISTENTE EM MOVIMENTO",
 sceneIcons: ["⚙", "✚"],
+curiosity: [
+    "Robôs hospitalares podem transportar suprimentos e apoiar tarefas logísticas.",
+    "A automação hospitalar precisa se integrar aos protocolos de segurança e ao trabalho das equipes."
+],
+sceneArt: `<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="var(--scene-light)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="48" y="245" width="118" height="22" rx="8" fill="#071426cc"/>
+        <path d="M65 245v-31h34v31m10 0v-44h39v44" fill="#102b4d" opacity=".8"/>
+        <path d="M70 214v-11h23v11m22-27h25v11h-25z" fill="#193f5b"/>
+        <rect x="78" y="207" width="13" height="16" rx="3" fill="var(--scene-light)" opacity=".8"/>
+        <circle cx="113" cy="146" r="28" fill="#183c58"/>
+        <path d="M96 143h44m-35-9h7m14 0h7" fill="none"/>
+        <rect x="88" y="178" width="51" height="55" rx="14" fill="#173752"/>
+        <path d="M98 231v24m31-24v24m-42-42-16 19m71-19 15 18" fill="none"/>
+        <path d="M113 116v-13" fill="none"/>
+    </g>
+    <circle class="art-node" cx="113" cy="99" r="5" fill="var(--scene-light)"/>
+    <path d="M59 280h105" stroke="var(--scene-light)" stroke-width="2" opacity=".5"/>
+</svg>`,
 story: "Um hospital pretende substituir parte dos profissionais por robôs para reduzir custos. Os equipamentos conseguem transportar medicamentos e acompanhar pacientes, mas não possuem a mesma capacidade de acolhimento humano.",
 options: [
 { id: "a", text: "Defender a colaboração entre robôs e profissionais de saúde.", correct: true, feedback: "Correto! A automação pode melhorar o atendimento sem eliminar o cuidado humano." },
@@ -49,6 +101,23 @@ title: "A inteligência artificial preditiva",
 sceneLabel: "LABORATÓRIO DE IA",
 sceneTechnology: "MODELO EM TESTE",
 sceneIcons: ["⌘", "⌁"],
+curiosity: [
+    "Modelos preditivos são avaliados com dados diferentes dos usados no treinamento.",
+    "O desempenho de uma IA deve ser acompanhado entre grupos e ao longo do tempo."
+],
+sceneArt: `<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+    <path d="M337 111c-15-22 4-49 27-43 11-27 49-20 49 8 25-2 37 29 19 46 18 21 3 49-22 48-13 22-44 17-49-6-27 9-45-24-24-43z" fill="#0d2034bb" stroke="var(--scene-light)" stroke-width="3"/>
+    <g fill="none" stroke="var(--scene-light)" stroke-width="2" opacity=".7">
+        <path d="m349 116 25-24 34 8 17 31-31 31-36-14-9-32m25-24-1 55m35-47-28 39m-26-23 50-3"/>
+        <path d="M320 217h119m-119 14h92m-92 14h105" opacity=".55"/>
+    </g>
+    <g class="art-node-group" fill="var(--scene-light)">
+        <circle class="art-node" cx="349" cy="116" r="5"/><circle class="art-node" cx="374" cy="92" r="5"/>
+        <circle class="art-node" cx="408" cy="100" r="5"/><circle class="art-node" cx="425" cy="131" r="5"/>
+        <circle class="art-node" cx="394" cy="162" r="5"/><circle class="art-node" cx="358" cy="148" r="5"/>
+    </g>
+    <path d="M51 112h104m-104 14h76m-76 14h92" stroke="var(--scene-light)" stroke-width="2" opacity=".35"/>
+</svg>`,
 story: "A NEXUS desenvolve uma IA capaz de prever doenças antes dos primeiros sintomas. Entretanto, os testes mostram resultados incorretos em determinados grupos de pacientes.",
 options: [
 { id: "a", text: "Lançar imediatamente para garantir vantagem comercial.", correct: false, feedback: "Uma tecnologia médica sem validação suficiente pode colocar vidas em risco." },
@@ -62,6 +131,21 @@ title: "A saúde nas regiões afastadas",
 sceneLabel: "CENTRAL DE TELEMEDICINA",
 sceneTechnology: "CONEXÃO REMOTA",
 sceneIcons: ["⌖", "⌁"],
+curiosity: [
+    "A telemedicina conecta pacientes e profissionais à distância, mas nem todo atendimento pode ser remoto.",
+    "Chamadas e prontuários digitais também precisam de medidas para proteger informações pessoais."
+],
+sceneArt: `<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+    <path d="m59 100 48-25 43 14 29-8 35 25-9 37 22 22-29 34-48-8-28 21-40-19-33-36z" fill="#0d2034aa" stroke="var(--scene-light)" stroke-width="2" opacity=".8"/>
+    <g fill="none" stroke="var(--scene-light)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M83 164c76-66 141 24 226-23s88-13 104-31" stroke-width="3" stroke-dasharray="8 8" class="art-connection"/>
+        <path d="M363 94h70v82h-70zM376 79h44v15m-44 15h44m-28 0v31m12-31v31m-24 0h40" stroke-width="3"/>
+        <path d="M380 142h36" stroke-width="2"/>
+        <path d="M67 229h89m-75-18v18m20-29v29m21-17v17m20-35v35" stroke-width="3"/>
+    </g>
+    <circle class="art-node" cx="83" cy="164" r="7" fill="var(--scene-light)"/>
+    <circle class="art-node" cx="413" cy="110" r="7" fill="var(--scene-light)"/>
+</svg>`,
 story: "Você descobre que pequenas cidades não possuem hospitais especializados. A NEXUS pode criar um sistema de telemedicina para conectar pacientes a médicos de grandes centros.",
 options: [
 { id: "a", text: "Oferecer o sistema apenas para hospitais particulares.", correct: false, feedback: "Isso aumenta a desigualdade no acesso à saúde." },
@@ -75,6 +159,24 @@ title: "O vazamento de informações",
 sceneLabel: "CENTRO DE SEGURANÇA",
 sceneTechnology: "ALERTA DE DADOS",
 sceneIcons: ["⛨", "⌘"],
+curiosity: [
+    "Criptografia e controle de acesso ajudam a reduzir a exposição de informações de saúde.",
+    "Planos de resposta a incidentes ajudam organizações a conter e investigar vazamentos."
+],
+sceneArt: `<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+    <path d="M118 73 190 99v53c0 52-28 88-72 111-44-23-72-59-72-111V99z" fill="#0d2034cc" stroke="var(--scene-light)" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="91" y="137" width="54" height="42" rx="7" fill="none" stroke="var(--scene-light)" stroke-width="4"/>
+    <path d="M103 137v-13a15 15 0 0 1 30 0v13m-15 17v10" fill="none" stroke="var(--scene-light)" stroke-width="4" stroke-linecap="round"/>
+    <g class="art-leak" fill="var(--scene-light)" opacity=".8">
+        <circle cx="222" cy="105" r="5"/><circle cx="250" cy="132" r="4"/><circle cx="278" cy="89" r="5"/>
+        <circle cx="307" cy="154" r="4"/><circle cx="337" cy="113" r="5"/><circle cx="371" cy="143" r="4"/>
+    </g>
+    <g fill="none" stroke="var(--scene-light)" stroke-width="2" opacity=".55">
+        <path d="m195 107 34 20m11 2 34-34m10 0 30 56m8 0 37-34m6 29 28 19"/>
+        <path d="M248 205h140m-118 13h99m-76 13h62"/>
+    </g>
+    <path d="M232 183h40m-31 12h22" stroke="var(--scene-light)" stroke-width="2" stroke-dasharray="4 5" class="art-connection"/>
+</svg>`,
 story: "Um funcionário informa que dados médicos de milhares de pessoas foram expostos após um ataque hacker. A direção da empresa pede que o caso seja escondido para evitar prejuízos financeiros.",
 options: [
 { id: "a", text: "Apagar os registros do ataque e continuar as operações normalmente.", correct: false, feedback: "Esconder o incidente impede medidas de proteção e pode agravar os danos." },
@@ -88,6 +190,23 @@ title: "A dependência tecnológica",
 sceneLabel: "ESTAÇÃO DE BEM-ESTAR",
 sceneTechnology: "ACOMPANHAMENTO DIGITAL",
 sceneIcons: ["♥", "✚"],
+curiosity: [
+    "Aplicativos podem ajudar a acompanhar hábitos e sinais, mas não substituem avaliação profissional.",
+    "Alertas de aplicativos precisam ser interpretados com contexto; nem todo alerta é um diagnóstico."
+],
+sceneArt: `<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+    <rect x="47" y="66" width="117" height="206" rx="18" fill="#091a2ddd" stroke="var(--scene-light)" stroke-width="4"/>
+    <rect x="58" y="89" width="95" height="154" rx="7" fill="#102b4d" stroke="var(--scene-light)" stroke-width="2" opacity=".9"/>
+    <path d="M91 125c0-11 15-15 21-4 7-11 22-7 22 4 0 15-22 27-22 27s-21-12-21-27z" fill="var(--scene-light)" opacity=".85"/>
+    <path d="M73 177h65m-65 13h46m-46 13h55" stroke="var(--scene-light)" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+    <circle cx="106" cy="258" r="4" fill="var(--scene-light)"/>
+    <g fill="none" stroke="var(--scene-light)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="390" cy="107" r="24" fill="#102b4d"/>
+        <path d="M350 217v-53a40 40 0 0 1 80 0v53m-40-86v24m-12-12h24"/>
+        <path d="m372 217 18-39 18 39m-55 0h74"/>
+    </g>
+    <path d="M323 244h123" stroke="var(--scene-light)" stroke-width="2" opacity=".5"/>
+</svg>`,
 story: "Você percebe que muitos pacientes passaram a depender excessivamente de aplicativos de saúde. Alguns deixam de procurar médicos porque acreditam que o celular consegue resolver todos os problemas.",
 options: [
 { id: "a", text: "Criar campanhas educativas explicando os limites dos aplicativos e a importância do acompanhamento médico.", correct: true, feedback: "Correto! A educação digital ajuda a população a utilizar a tecnologia com consciência." },
@@ -101,6 +220,23 @@ title: "A desigualdade tecnológica",
 sceneLabel: "REDE DE ACESSO À SAÚDE",
 sceneTechnology: "TECNOLOGIA PARA TODOS",
 sceneIcons: ["⌖", "✚"],
+curiosity: [
+    "Preço, conectividade e disponibilidade de profissionais podem limitar o acesso à tecnologia de saúde.",
+    "Padrões de interoperabilidade ajudam sistemas diferentes a trocar informações de forma consistente."
+],
+sceneArt: `<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+    <path d="M90 95 315 135" stroke="var(--scene-light)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M200 119 173 229h54z" fill="#102b4d" stroke="var(--scene-light)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M105 98v92m-43 0h86m-43-92-42 92m42-92 43 92" fill="none" stroke="var(--scene-light)" stroke-width="2"/>
+    <path d="M288 130v48m-43 0h86m-43-48-42 48m42-48 43 48" fill="none" stroke="var(--scene-light)" stroke-width="2"/>
+    <path d="M70 187h70l-10 23H80z" fill="#102b4d" stroke="var(--scene-light)" stroke-width="2"/>
+    <rect x="86" y="160" width="35" height="26" rx="4" fill="#0d2034" stroke="var(--scene-light)" stroke-width="2"/>
+    <path d="M91 169h25m-25 7h18" stroke="var(--scene-light)" stroke-width="2"/>
+    <path d="M253 175h70l-10 23h-50z" fill="#102b4d" stroke="var(--scene-light)" stroke-width="2"/>
+    <circle cx="288" cy="154" r="12" fill="none" stroke="var(--scene-light)" stroke-width="3"/>
+    <path d="M288 146v16m-8-8h16" stroke="var(--scene-light)" stroke-width="2"/>
+    <path d="M57 250h278" stroke="var(--scene-light)" stroke-width="2" opacity=".4"/>
+</svg>`,
 story: "A NEXUS desenvolve um equipamento capaz de detectar doenças rapidamente, mas seu preço é muito alto. Apenas pessoas com grande poder aquisitivo conseguem utilizá-lo.",
 options: [
 { id: "a", text: "Vender o equipamento somente para clínicas de luxo.", correct: false, feedback: "Essa decisão limita o acesso aos benefícios da inovação." },
@@ -114,6 +250,21 @@ title: "A decisão ética",
 sceneLabel: "SALA DE AUDITORIA",
 sceneTechnology: "ANÁLISE DE JUSTIÇA",
 sceneIcons: ["◎", "⚖"],
+curiosity: [
+    "Auditorias podem revelar diferenças de desempenho de um sistema entre grupos de pacientes.",
+    "Uma boa precisão média não garante resultados igualmente confiáveis para todos os grupos."
+],
+sceneArt: `<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+    <rect x="40" y="90" width="116" height="108" rx="8" fill="#0d2034dd" stroke="var(--scene-light)" stroke-width="2"/>
+    <rect x="324" y="90" width="116" height="108" rx="8" fill="#0d2034dd" stroke="var(--scene-light)" stroke-width="2"/>
+    <path d="M57 112h80m-80 12h57m-57 12h69m-69 12h45m-45 12h74" stroke="var(--scene-light)" stroke-width="2" opacity=".7"/>
+    <path d="M341 112h80m-80 12h45m-45 12h70m-70 12h59m-59 12h75" stroke="var(--scene-light)" stroke-width="2" opacity=".7"/>
+    <path d="M68 183h53m-53-5 10-13 10 8 10-19 10 10 13-16" fill="none" stroke="var(--scene-light)" stroke-width="2"/>
+    <path d="M351 183h62m-62-19 11 8 10-8 11 8 10-8 11 8 10-8" fill="none" stroke="var(--scene-light)" stroke-width="2"/>
+    <path d="M240 72v114m-75-92h150m-150 0-34 61m34-61 34 61m41-61-34 61m34-61 34 61" fill="none" stroke="var(--scene-light)" stroke-width="3"/>
+    <path d="M104 155h70l-9 16h-52zm96 0h70l-9 16h-52z" fill="#102b4d" stroke="var(--scene-light)" stroke-width="2"/>
+    <path d="M216 204h48l-24-17z" fill="#102b4d" stroke="var(--scene-light)" stroke-width="2"/>
+</svg>`,
 story: "Um sistema de inteligência artificial começa a recomendar tratamentos diferentes para pacientes com condições semelhantes. A equipe descobre que os dados utilizados no treinamento podem conter preconceitos e distorções.",
 options: [
 { id: "a", text: "Manter o sistema funcionando porque ele já está gerando lucro.", correct: false, feedback: "Ignorar possíveis discriminações coloca pacientes em situação de risco." },
@@ -127,6 +278,25 @@ title: "O futuro da humanidade",
 sceneLabel: "NÚCLEO NEXUS",
 sceneTechnology: "SISTEMA GLOBAL",
 sceneIcons: ["✧", "⌘"],
+curiosity: [
+    "Sistemas conectados podem ampliar o acesso, mas também exigem coordenação e responsabilidades claras.",
+    "Supervisão humana, governança e proteção de dados são importantes em sistemas clínicos."
+],
+sceneArt: `<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="369" cy="151" r="83" fill="#0d2034bb" stroke="var(--scene-light)" stroke-width="3"/>
+    <path d="M286 151h166m-83-83c-24 23-37 51-37 83s13 60 37 83m0-166c24 23 37 51 37 83s-13 60-37 83m-69-124c41 18 97 18 138 0m-138 82c41-18 97-18 138 0" fill="none" stroke="var(--scene-light)" stroke-width="2" opacity=".65"/>
+    <g fill="none" stroke="var(--scene-light)" stroke-width="2" opacity=".65">
+        <path d="m306 100 31 16 32-27 38 19 30-10m-125 91 37-25 29 30 32-13 30 22"/>
+        <path d="M337 116v66m32-93v87m38-68v81"/>
+    </g>
+    <g fill="var(--scene-light)">
+        <circle class="art-node" cx="306" cy="100" r="5"/><circle class="art-node" cx="337" cy="116" r="5"/>
+        <circle class="art-node" cx="369" cy="89" r="5"/><circle class="art-node" cx="407" cy="108" r="5"/>
+        <circle class="art-node" cx="437" cy="98" r="5"/><circle class="art-node" cx="343" cy="182" r="5"/>
+        <circle class="art-node" cx="372" cy="152" r="5"/><circle class="art-node" cx="401" cy="182" r="5"/>
+    </g>
+    <path d="M46 232h149m-121 13h121" stroke="var(--scene-light)" stroke-width="2" opacity=".45"/>
+</svg>`,
 story: "O diretor da NEXUS apresenta o maior projeto da empresa: um sistema mundial de saúde inteligente. Ele promete transformar a medicina, mas exige que todas as decisões sejam controladas exclusivamente pela inteligência artificial.",
 options: [
 { id: "a", text: "Aprovar o projeto sem exigir supervisão, pois a IA é mais rápida que os humanos.", correct: false, feedback: "Velocidade não garante decisões seguras. A supervisão humana é indispensável." },
@@ -146,6 +316,8 @@ let displayedOptions = {};
 let currentSelection = null;
 let consecutiveErrors = 0;
 let totalCorrect = 0;
+let robotResponseTimer;
+let robotTipPinned = false;
 
 
 // ==========================================
@@ -169,6 +341,10 @@ function startIntro() {
 }
 
 function beginGame() {
+    clearTimeout(robotResponseTimer);
+    robotResponseTimer = undefined;
+    document.querySelector(".robot").classList.remove("robot-happy", "robot-sad");
+
     currentQuestion = 0;
     answers = {};
     displayedOptions = {};
@@ -210,6 +386,29 @@ function shuffleOptions(questionIndex, question) {
     return options;
 }
 
+function renderSceneArt(index) {
+    document.getElementById("scene-art").innerHTML = questions[index].sceneArt;
+}
+
+function showCuriosity(index) {
+    const curiosity = document.getElementById("scene-curiosity");
+    document.getElementById("robot-tip").hidden = true;
+    robotTipPinned = false;
+    document.getElementById("scene-curiosity-text").textContent =
+        questions[currentQuestion].curiosity[index];
+    curiosity.hidden = false;
+}
+
+function hideCuriosity() {
+    document.getElementById("scene-curiosity").hidden = true;
+}
+
+function hideScenePopups() {
+    hideCuriosity();
+    document.getElementById("robot-tip").hidden = true;
+    robotTipPinned = false;
+}
+
 
 // ==========================================
 // CALCULAR PONTUAÇÃO E ERROS
@@ -248,6 +447,7 @@ function calculateStats(throughIndex = questions.length - 1) {
 function renderQuestion(revisit = false) {
 
     const question = questions[currentQuestion];
+    hideScenePopups();
 
     // Ao revisitar uma pergunta, as alternativas mudam de posição.
     if (!displayedOptions[currentQuestion] || revisit) {
@@ -269,20 +469,45 @@ function renderQuestion(revisit = false) {
     document.getElementById("question-story").textContent = question.story;
 
     const scene = document.getElementById("mission-scene");
-    scene.dataset.phase = String(currentQuestion + 1);
+    const phase = String(currentQuestion + 1);
+    const changingArea = scene.dataset.phase !== phase;
+    scene.dataset.phase = phase;
     scene.setAttribute(
         "aria-label",
-        `Cena animada da fase ${currentQuestion + 1}: ${question.sceneLabel}, ${question.sceneTechnology}`
+        `Área ${question.sceneLabel} do hospital tecnológico NEXUS. ${question.sceneTechnology}.`
     );
     document.getElementById("scene-label").textContent = question.sceneLabel;
+    document.getElementById("travel-label").textContent = question.sceneLabel;
     document.getElementById("scene-technology").textContent = question.sceneTechnology;
     document.getElementById("scene-icon-primary").textContent = question.sceneIcons[0];
     document.getElementById("scene-icon-secondary").textContent = question.sceneIcons[1];
+    document.getElementById("scene-icon-primary").setAttribute(
+        "aria-label",
+        `Curiosidade 1 sobre ${question.sceneLabel}`
+    );
+    document.getElementById("scene-icon-secondary").setAttribute(
+        "aria-label",
+        `Curiosidade 2 sobre ${question.sceneLabel}`
+    );
+    document.getElementById("scene-hologram").setAttribute(
+        "aria-label",
+        `Curiosidade sobre ${question.sceneTechnology}`
+    );
+    renderSceneArt(currentQuestion);
+
+    if (changingArea) {
+        scene.classList.remove("answer-correct", "answer-incorrect");
+        scene.classList.remove("arriving");
+        void scene.offsetWidth;
+        scene.classList.add("arriving");
+    }
 
     const progress = document.getElementById("progress");
-
-    progress.style.width =
+    const progressPercent =
         `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+    progress.style.width = progressPercent;
+    document.getElementById("progress-robot").style.left = progressPercent;
     progress.parentElement.setAttribute("aria-valuenow", currentQuestion + 1);
 
     calculateStats(currentQuestion);
@@ -342,6 +567,22 @@ function selectAnswer(optionId) {
 
     calculateStats(currentQuestion);
 
+    const robot = document.querySelector(".robot");
+    const selectedOption = questions[currentQuestion].options.find(
+        option => option.id === optionId
+    );
+    const responseClass = selectedOption.correct ? "robot-happy" : "robot-sad";
+
+    robot.classList.remove("robot-happy", "robot-sad");
+    clearTimeout(robotResponseTimer);
+    void robot.offsetWidth;
+    robot.classList.add(responseClass);
+    robotResponseTimer = setTimeout(() => {
+        robot.classList.remove("robot-happy", "robot-sad");
+        robotResponseTimer = undefined;
+    }, 1000);
+    showAnswerEffect(selectedOption.correct);
+
     // Três erros consecutivos encerram a missão.
     if (consecutiveErrors >= 3) {
         showGameOver();
@@ -349,6 +590,13 @@ function selectAnswer(optionId) {
     }
 
     renderQuestion(false);
+}
+
+function showAnswerEffect(isCorrect) {
+    const scene = document.getElementById("mission-scene");
+    scene.classList.remove("answer-correct", "answer-incorrect");
+    void scene.offsetWidth;
+    scene.classList.add(isCorrect ? "answer-correct" : "answer-incorrect");
 }
 
 function showGameOver() {
@@ -438,14 +686,13 @@ function showEnding() {
 
     const endingTitle = document.getElementById("ending-title");
     const endingText = document.getElementById("ending-text");
-    const endingIcon = document.getElementById("ending-icon");
+    const endingArt = document.getElementById("ending-art");
 
     if (totalCorrect >= 8) {
 
         // FINAL BOM
         endingTitle.textContent = "FUTURO PROMISSOR";
-
-        endingIcon.textContent = "🏆";
+        endingArt.dataset.outcome = "good";
 
         endingText.textContent =
             "Suas decisões responsáveis transformaram a NEXUS. " +
@@ -459,8 +706,7 @@ function showEnding() {
 
         // FINAL MÉDIO
         endingTitle.textContent = "UM FUTURO INCERTO";
-
-        endingIcon.textContent = "⚖️";
+        endingArt.dataset.outcome = "medium";
 
         endingText.textContent =
             "A NEXUS conseguiu avançar tecnologicamente, mas algumas " +
@@ -473,8 +719,7 @@ function showEnding() {
 
         // FINAL RUIM
         endingTitle.textContent = "A QUEDA DA NEXUS";
-
-        endingIcon.textContent = "💀";
+        endingArt.dataset.outcome = "bad";
 
         endingText.textContent =
             "Suas decisões contribuíram para uma grave crise. " +
@@ -488,6 +733,10 @@ function showEnding() {
     document.getElementById("final-score").textContent =
         `RESULTADO: ${totalCorrect} / 10 ACERTOS`;
 
+    document.getElementById("ending").classList.toggle(
+        "good-ending",
+        totalCorrect >= 8
+    );
     showScreen("ending");
 }
 
@@ -507,3 +756,67 @@ function restartGame() {
 
     startIntro();
 }
+
+
+function initializeSceneInteractions() {
+    document.querySelectorAll(".curiosity-trigger").forEach(trigger => {
+        trigger.addEventListener("click", () => {
+            showCuriosity(Number(trigger.dataset.curiosityIndex));
+        });
+    });
+
+    document.getElementById("scene-curiosity-close").addEventListener("click", () => {
+        hideCuriosity();
+    });
+
+    const robot = document.getElementById("mission-robot");
+    const robotTip = document.getElementById("robot-tip");
+
+    robot.addEventListener("pointerenter", () => {
+        hideCuriosity();
+        robotTip.hidden = false;
+    });
+    robot.addEventListener("pointerleave", () => {
+        if (!robotTipPinned && document.activeElement !== robot) {
+            robotTip.hidden = true;
+        }
+    });
+    robot.addEventListener("focus", () => {
+        hideCuriosity();
+        robotTip.hidden = false;
+    });
+    robot.addEventListener("blur", () => {
+        if (!robotTipPinned && !robot.matches(":hover")) {
+            robotTip.hidden = true;
+        }
+    });
+    robot.addEventListener("click", () => {
+        robotTipPinned = !robotTipPinned;
+        robotTip.hidden = !(
+            robotTipPinned ||
+            document.activeElement === robot ||
+            robot.matches(":hover")
+        );
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            hideScenePopups();
+        }
+    });
+
+    document.addEventListener("click", event => {
+        const target = event.target;
+
+        if (!target.closest(".curiosity-trigger, #scene-curiosity")) {
+            hideCuriosity();
+        }
+
+        if (!target.closest("#mission-robot")) {
+            robotTipPinned = false;
+            robotTip.hidden = true;
+        }
+    });
+}
+
+initializeSceneInteractions();

@@ -10,7 +10,7 @@
 </head>
 <body>
 
-    <video id="game-video" class="game-video" src="assets/intro.mp4" loop playsinline aria-hidden="true"></video>
+    <video id="game-video" class="game-video" src="assets/intro.mp4" loop playsinline preload="none" aria-hidden="true"></video>
     <div class="background-effects"></div>
 
     <header class="topbar">
@@ -22,14 +22,50 @@
 
         <!-- MENU INICIAL -->
         <section id="menu" class="screen active">
+            <div class="menu-city" aria-hidden="true">
+                <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 365h1200v95H0z" fill="#08182b"/>
+                    <path d="M0 365V225h80v-65h95v205m0 0V195h65v-95h95v265m0 0V235h80v-82h102v212m0 0V180h73v-91h119v276m0 0V220h77v-71h92v216m0 0V189h110v-82h100v258m0 0V244h80v-60h82v181" fill="#0c2440" stroke="#2865a0" stroke-width="3"/>
+                    <path d="M244 100V58h95v42m379-11V38h119v51m270 18V58h100v49" fill="none" stroke="#4da3ff" stroke-width="4"/>
+                    <g fill="#4da3ff" opacity=".8">
+                        <path d="M25 250h16v24H25zm38 0h16v24H63zm38 0h16v24h-16zm99-20h16v22h-16zm37 0h16v22h-16zm37 0h16v22h-16zm39 0h16v22h-16zm78 35h16v22h-16zm39 0h16v22h-16zm159-31h17v24h-17zm41 0h17v24h-17zm41 0h17v24h-17zm91 30h17v24h-17zm41 0h17v24h-17zm41 0h17v24h-17zm113-44h17v24h-17zm42 0h17v24h-17zm42 0h17v24h-17zm117 33h17v24h-17zm42 0h17v24h-17z"/>
+                    </g>
+                    <path d="M0 365h1200" stroke="#55f4c3" stroke-width="3" opacity=".6"/>
+                </svg>
+            </div>
             <div class="hero">
-                <div class="tag">ANO 2050 • UMA NOVA ERA</div>
-                <h1>Nano<span>Medice</span></h1>
-                <h2>O FUTURO ESTÁ EM SUAS MÃOS</h2>
-                <p>
-                    A tecnologia pode salvar a humanidade.
-                    Mas uma escolha errada pode mudar tudo.
-                </p>
+                <div class="hero-layout">
+                    <div class="hero-copy">
+                        <div class="tag">ANO 2050 • UMA NOVA ERA</div>
+                        <h1>Nano<span>Medice</span></h1>
+                        <h2>O FUTURO ESTÁ EM SUAS MÃOS</h2>
+                        <p>
+                            A tecnologia pode salvar a humanidade.
+                            Mas uma escolha errada pode mudar tudo.
+                        </p>
+                    </div>
+                    <div class="menu-robot" aria-hidden="true">
+                        <svg class="menu-robot-svg" viewBox="0 0 180 260" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M90 24V10" stroke="#93caff" stroke-width="6" stroke-linecap="round"/>
+                            <circle class="menu-robot-signal" cx="90" cy="9" r="8" fill="#55f4c3"/>
+                            <rect x="45" y="37" width="90" height="66" rx="23" fill="#d9efff" stroke="#93caff" stroke-width="5"/>
+                            <path d="M54 72h72" stroke="#5486ad" stroke-width="3"/>
+                            <circle cx="69" cy="72" r="8" fill="#4da3ff"/>
+                            <circle cx="111" cy="72" r="8" fill="#4da3ff"/>
+                            <path d="M78 104v18m24-18v18" stroke="#93caff" stroke-width="7"/>
+                            <rect x="31" y="119" width="118" height="91" rx="27" fill="#9fc9e7" stroke="#d9efff" stroke-width="5"/>
+                            <rect x="57" y="137" width="66" height="51" rx="12" fill="#0d2944" stroke="#55f4c3" stroke-width="3"/>
+                            <circle class="menu-robot-core" cx="90" cy="162" r="15" fill="#55f4c3"/>
+                            <path class="menu-robot-arm menu-robot-arm-left" d="m33 137-18 18 2 40" fill="none" stroke="#d9efff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path class="menu-robot-arm menu-robot-arm-right" d="m147 137 18 18-2 40" fill="none" stroke="#d9efff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="17" cy="198" r="9" fill="#55f4c3"/>
+                            <circle cx="163" cy="198" r="9" fill="#55f4c3"/>
+                            <path d="m65 210-8 32m58-32 8 32" stroke="#d9efff" stroke-width="16" stroke-linecap="round"/>
+                            <path d="M48 246h20m44 0h20" stroke="#93caff" stroke-width="12" stroke-linecap="round"/>
+                        </svg>
+                        <span class="menu-robot-shadow"></span>
+                    </div>
+                </div>
 
                 <button class="primary-btn" onclick="startIntro()">
                     INICIAR JOGO
@@ -53,6 +89,7 @@
                 <p>Você será Lucas, um jovem que precisa tomar decisões importantes dentro de uma empresa de tecnologia médica.</p>
                 <ul>
                     <li>O jogo possui 10 fases.</li>
+                    <li>Cada fase acontece em um setor diferente do hospital tecnológico.</li>
                     <li>Cada fase possui 3 alternativas.</li>
                     <li>Apenas uma alternativa é a mais responsável.</li>
                     <li>Você pode voltar e revisar suas respostas.</li>
@@ -66,27 +103,45 @@
 
         <!-- APRESENTAÇÃO DA HISTÓRIA -->
         <section id="intro" class="screen">
-            <div class="panel">
+            <div class="panel intro-panel">
                 <div class="tag">CAPÍTULO ZERO • 2050</div>
                 <h2>O começo de uma nova era</h2>
-                <p>
-                    Estamos no ano de 2050. A humanidade vive uma
-                    revolução tecnológica. Inteligências artificiais
-                    conseguem identificar doenças, robôs auxiliam
-                    médicos e dispositivos inteligentes monitoram
-                    a saúde da população.
-                </p>
-                <p>
-                    Você é Lucas, um jovem de 19 anos que acaba
-                    de conseguir uma oportunidade na NEXUS,
-                    uma das maiores empresas de tecnologia médica
-                    do mundo.
-                </p>
-                <p>
-                    Entretanto, durante seu primeiro dia, você
-                    descobre que algumas tecnologias estão sendo
-                    utilizadas de maneira perigosa.
-                </p>
+                <div class="intro-scenes">
+                    <article class="intro-scene-card">
+                        <svg class="intro-scene-art" viewBox="0 0 180 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="18" y="16" width="144" height="88" rx="12" fill="#0c2036" stroke="#4da3ff" stroke-width="3"/>
+                            <path d="M34 84h112M53 84V48a37 37 0 0 1 74 0v36" fill="none" stroke="#93caff" stroke-width="4"/>
+                            <circle cx="90" cy="47" r="12" fill="#55f4c3" opacity=".8"/>
+                            <path d="M37 99h106m-82-9v9m58-9v9" stroke="#4da3ff" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M57 28h66m-58 8h50" stroke="#4da3ff" stroke-width="2" opacity=".7"/>
+                        </svg>
+                        <h3>TECNOLOGIA QUE CUIDA</h3>
+                        <p>Em 2050, a IA ajuda a analisar exames e identificar sinais de doenças.</p>
+                    </article>
+                    <article class="intro-scene-card">
+                        <svg class="intro-scene-art" viewBox="0 0 180 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 96h140M35 88V58h42v30m-34 0V70h26v18" fill="none" stroke="#93caff" stroke-width="4" stroke-linejoin="round"/>
+                            <circle cx="113" cy="41" r="15" fill="#0d2944" stroke="#4da3ff" stroke-width="4"/>
+                            <path d="M88 94V65a25 25 0 0 1 50 0v29m-25-38v20m-10-10h20" fill="none" stroke="#55f4c3" stroke-width="4" stroke-linecap="round"/>
+                            <rect x="50" y="51" width="25" height="27" rx="6" fill="#193f5b" stroke="#4da3ff" stroke-width="3"/>
+                            <circle cx="62" cy="63" r="4" fill="#55f4c3"/>
+                        </svg>
+                        <h3>HUMANOS E ROBÔS</h3>
+                        <p>Robôs auxiliam as equipes, enquanto médicos seguem cuidando das pessoas.</p>
+                    </article>
+                    <article class="intro-scene-card">
+                        <svg class="intro-scene-art" viewBox="0 0 180 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M38 104V28h104v76M50 104V42h80v62" fill="#0c2036" stroke="#4da3ff" stroke-width="4"/>
+                            <path d="M68 104V66a22 22 0 0 1 44 0v38" fill="#102b4d" stroke="#55f4c3" stroke-width="4"/>
+                            <circle cx="90" cy="51" r="8" fill="#93caff"/>
+                            <path d="M90 60v23m-12-5 12-10 12 10" fill="none" stroke="#93caff" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M22 104h136M82 34h16" stroke="#4da3ff" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M27 27h19m-9-9v18" stroke="#55f4c3" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <h3>A CHEGADA DE LUCAS</h3>
+                        <p>Lucas, 19 anos, começa seu primeiro dia na NEXUS e encontra decisões difíceis.</p>
+                    </article>
+                </div>
                 <p class="highlight">
                     Dez decisões. Três possíveis destinos.
                     O futuro da humanidade está em suas mãos.
@@ -110,36 +165,74 @@
                 </div>
             </div>
 
-            <div class="progress-container" role="progressbar" aria-label="Progresso da história" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
-                <div class="progress-bar" id="progress"></div>
+            <div class="progress-container">
+                <div class="progress-track" role="progressbar" aria-label="Progresso da história"
+                    aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+                    <div class="progress-bar" id="progress"></div>
+                    <span class="progress-robot" id="progress-robot" aria-hidden="true">🤖</span>
+                </div>
             </div>
 
             <div class="panel mission-panel">
-                <figure class="mission-scene" id="mission-scene" role="img" aria-label="">
+                <figure class="mission-scene" id="mission-scene" role="group" aria-label="">
                     <div class="scene-grid"></div>
+                    <div class="scene-art" id="scene-art" aria-hidden="true"></div>
+                    <div class="scene-portal" aria-hidden="true">
+                        <span class="portal-door portal-door-left"></span>
+                        <span class="portal-door portal-door-right"></span>
+                        <span class="portal-scan"></span>
+                    </div>
+                    <div class="scene-particles" aria-hidden="true">
+                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <div class="answer-effect" aria-hidden="true"><i></i><i></i></div>
+                    <div class="answer-glitch" aria-hidden="true"></div>
                     <div class="scene-heading">
-                        <span>SIMULAÇÃO NEXUS</span>
+                        <span>HOSPITAL TECNOLÓGICO NEXUS</span>
                         <strong id="scene-label"></strong>
                     </div>
-                    <div class="scene-orbit orbit-left" id="scene-icon-primary" aria-hidden="true">✚</div>
-                    <div class="scene-orbit orbit-right" id="scene-icon-secondary" aria-hidden="true">◉</div>
-                    <div class="scene-hologram" aria-hidden="true">
+                    <div class="scene-travel" aria-hidden="true">
+                        <span>ACESSANDO O SETOR</span>
+                        <strong id="travel-label"></strong>
+                    </div>
+                    <button class="scene-orbit orbit-left curiosity-trigger" id="scene-icon-primary"
+                        type="button" data-curiosity-index="0" aria-label="Mostrar curiosidade sobre esta tecnologia">✚</button>
+                    <button class="scene-orbit orbit-right curiosity-trigger" id="scene-icon-secondary"
+                        type="button" data-curiosity-index="1" aria-label="Mostrar outra curiosidade sobre esta tecnologia">◉</button>
+                    <button class="scene-hologram curiosity-trigger" id="scene-hologram"
+                        type="button" data-curiosity-index="1" aria-label="Mostrar curiosidade sobre esta tecnologia">
                         <span class="hologram-dot"></span>
                         <span id="scene-technology"></span>
                         <span class="hologram-bars"><i></i><i></i><i></i><i></i><i></i></span>
-                    </div>
-                    <div class="robot" aria-hidden="true">
+                    </button>
+                    <button class="robot" id="mission-robot" type="button"
+                        aria-label="Robô assistente. Toque ou pressione Enter para uma dica de ética."
+                        aria-describedby="robot-tip">
+                        <span class="robot-shadow"></span>
                         <span class="robot-aerial"></span>
                         <span class="robot-head"><i></i><i></i></span>
                         <span class="robot-neck"></span>
-                        <span class="robot-body"><i></i></span>
-                        <span class="robot-arm robot-arm-left"></span>
-                        <span class="robot-arm robot-arm-right"></span>
-                        <span class="robot-leg robot-leg-left"></span>
-                        <span class="robot-leg robot-leg-right"></span>
+                        <span class="robot-body">
+                            <i></i>
+                            <span class="robot-chest-label">NEXUS</span>
+                            <span class="robot-chest-status"></span>
+                        </span>
+                        <span class="robot-arm robot-arm-left"><i class="robot-joint"></i></span>
+                        <span class="robot-arm robot-arm-right"><i class="robot-joint"></i></span>
+                        <span class="robot-leg robot-leg-left"><i class="robot-joint"></i></span>
+                        <span class="robot-leg robot-leg-right"><i class="robot-joint"></i></span>
+                    </button>
+                    <div class="robot-tip" id="robot-tip" role="tooltip" aria-live="polite" hidden>
+                        Pense em quem será afetado, quais riscos existem e quem responde pelas decisões.
+                    </div>
+                    <div class="scene-curiosity" id="scene-curiosity" role="region"
+                        aria-label="Curiosidade sobre esta fase" aria-live="polite" hidden>
+                        <p id="scene-curiosity-text"></p>
+                        <button class="scene-curiosity-close" id="scene-curiosity-close"
+                            type="button" aria-label="Fechar curiosidade">×</button>
                     </div>
                     <div class="scene-floor" aria-hidden="true"></div>
-                    <figcaption><span></span>TECNOLOGIA A SERVIÇO DA VIDA</figcaption>
+                    <figcaption><span></span>DESLOCAMENTO ENTRE SETORES • VISÃO 3D</figcaption>
                 </figure>
 
                 <div class="mission-content">
@@ -166,8 +259,32 @@
         <!-- FINAL -->
         <section id="ending" class="screen">
             <div class="panel ending-panel">
+                <div class="ending-confetti" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
                 <div class="tag">RELATÓRIO FINAL NEXUS</div>
-                <div id="ending-icon" class="ending-icon">🏆</div>
+                <div class="ending-art" id="ending-art" data-outcome="" aria-hidden="true">
+                    <svg class="ending-city-good" viewBox="0 0 480 190" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="382" cy="48" r="25" fill="#55f4c3" opacity=".75"/>
+                        <path d="M28 166h424M50 166V94h61v72m15 0V63h78v103m17 0V83h62v83m15 0V48h86v118m18 0v-54h51v54" fill="#103b51" stroke="#55f4c3" stroke-width="3"/>
+                        <path d="M139 82h15m24 0h15m-39 19h15m24 0h15m-39 19h15m24 0h15m56-30h14m-14 20h14m-14 20h14m34-60h15m20 0h15m-50 20h15m20 0h15m-50 20h15m20 0h15m-13-40v84m0-45h86" stroke="#93caff" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M50 166h380" stroke="#d8fff3" stroke-width="4"/>
+                    </svg>
+                    <svg class="ending-city-medium" viewBox="0 0 480 190" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M28 166h424M50 166V94h61v72m15 0V63h78v103m17 0V83h62v83m15 0V48h86v118m18 0v-54h51v54" fill="#122840" stroke="#67d5ff" stroke-width="3"/>
+                        <path d="M139 82h15m24 0h15m-39 19h15m24 0h15m56-30h14m-14 20h14m34-60h15m20 0h15m-50 20h15m20 0h15m-50 20h15m20 0h15" stroke="#93caff" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M240 48v118m-190 0h380" stroke="#aebbd0" stroke-width="3" opacity=".7"/>
+                        <path d="M240 44v126" stroke="#071426" stroke-width="10" opacity=".55"/>
+                    </svg>
+                    <svg class="ending-city-ruins" viewBox="0 0 480 190" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 166h440M46 166V96l28 19 24-37 23 22v66m18 0V122l24-34 22 31v47m22 0V79l26 22 22-43 28 27v81m18 0v-57l22-21 25 31v47m22 0v-74l27-19 20 24v69" fill="#172333" stroke="#8494aa" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="m75 115 18 17m65 9 21-20m65-27 21 20m55 13 18 16m62-48 18 18" stroke="#ff875e" stroke-width="4"/>
+                        <rect x="191" y="116" width="56" height="38" rx="11" fill="#273447" stroke="#8494aa" stroke-width="3"/>
+                        <rect x="199" y="95" width="40" height="28" rx="10" fill="#273447" stroke="#8494aa" stroke-width="3"/>
+                        <path d="M207 107l8 7m0-7-8 7m17-7 8 7m0-7-8 7M212 154v13m16-13v13" stroke="#ff875e" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M20 166h440" stroke="#ff875e" stroke-width="3" opacity=".7"/>
+                    </svg>
+                </div>
                 <h1 id="ending-title"></h1>
                 <p id="ending-text"></p>
                 <div id="final-score" class="final-score"></div>
@@ -186,7 +303,19 @@
         <!-- GAME OVER -->
         <section id="gameover" class="screen">
             <div class="panel ending-panel">
-                <div class="ending-icon">☠️</div>
+                <div class="gameover-art" aria-hidden="true">
+                    <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M100 14v14" stroke="#ff875e" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="100" cy="12" r="7" fill="#ff875e"/>
+                        <rect x="51" y="31" width="98" height="68" rx="20" fill="#1b2b3d" stroke="#8494aa" stroke-width="4"/>
+                        <path d="m75 54 14 14m0-14L75 68m36-14 14 14m0-14-14 14" stroke="#ff875e" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M84 83h32" stroke="#ff875e" stroke-width="4" stroke-linecap="round"/>
+                        <rect x="42" y="105" width="116" height="46" rx="13" fill="#1b2b3d" stroke="#8494aa" stroke-width="4"/>
+                        <rect x="69" y="116" width="62" height="24" rx="5" fill="#071426" stroke="#ff875e" stroke-width="2"/>
+                        <path d="m80 128 8-7 8 13 8-13 8 7" fill="none" stroke="#ff875e" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M28 45h23m-18 8h15m101 51h23m-18 8h15" stroke="#ff5368" stroke-width="3" opacity=".8"/>
+                    </svg>
+                </div>
                 <div class="tag">SISTEMA NEXUS INTERROMPIDO</div>
                 <h1 class="danger">GAME OVER</h1>
                 <p>
