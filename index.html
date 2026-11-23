@@ -10,7 +10,6 @@
 </head>
 <body>
 
-    <video id="game-video" class="game-video" src="assets/intro.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
     <div class="background-effects"></div>
 
     <header class="topbar">
@@ -20,19 +19,8 @@
 
     <main id="game">
 
-        <section id="video-intro" class="screen video-intro-screen active">
-            <div class="video-intro-prompt">
-                <div class="tag">NANOMEDIC • 2050</div>
-                <h1>O FUTURO ESTÁ EM SUAS MÃOS</h1>
-                <button class="primary-btn" id="skip-video-intro" type="button">
-                    PULAR INTRODUÇÃO
-                </button>
-                <p>Pressione qualquer tecla ou toque na tela para continuar.</p>
-            </div>
-        </section>
-
         <!-- MENU INICIAL -->
-        <section id="menu" class="screen">
+        <section id="menu" class="screen active">
             <div class="menu-city" aria-hidden="true">
                 <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
                     <path d="M0 365h1200v95H0z" fill="#08182b"/>
@@ -104,8 +92,10 @@
                     <li>Cada fase possui 3 alternativas.</li>
                     <li>Apenas uma alternativa é a mais responsável.</li>
                     <li>Você pode voltar e revisar suas respostas.</li>
-                    <li>Três erros no total causam Game Over.</li>
-                    <li>Seu desempenho determina o final.</li>
+                    <li>Três erros consecutivos causam Game Over.</li>
+                    <li>Um acerto interrompe a sequência de erros.</li>
+                    <li>Complete todas as fases sem cometer três erros seguidos para descobrir seu final.</li>
+                    <li>Com 8 a 10 acertos: final bom. Com 5 a 7: final médio. Com 0 a 4: final ruim.</li>
                 </ul>
                 <button class="primary-btn" onclick="startIntro()">ENTENDI, COMEÇAR</button>
                 <button class="secondary-btn" onclick="showScreen('menu')">VOLTAR</button>
@@ -117,9 +107,6 @@
             <div class="panel intro-panel">
                 <div class="tag">CAPÍTULO ZERO • 2050</div>
                 <h2>O começo de uma nova era</h2>
-                <video id="story-intro-video" class="story-intro-video"
-                    src="assets/intro.mp4" controls playsinline preload="metadata"
-                    aria-label="Vídeo de introdução do jogo"></video>
                 <div class="intro-scenes">
                     <article class="intro-scene-card">
                         <svg class="intro-scene-art" viewBox="0 0 180 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -175,7 +162,7 @@
                 </div>
                 <div class="stats">
                     <span id="score">Acertos: 0</span>
-                    <span id="mistakes">Erros: 0/3</span>
+                    <span id="mistakes">Erros seguidos: 0/3</span>
                 </div>
             </div>
 
@@ -333,20 +320,13 @@
                 <div class="tag">SISTEMA NEXUS INTERROMPIDO</div>
                 <h1 class="danger">GAME OVER</h1>
                 <p>
-                    Você cometeu três erros.
-                    Suas decisões colocaram a segurança dos
-                    pacientes em risco e a NEXUS encerrou sua missão.
+                    Você cometeu três erros consecutivos. Suas decisões colocaram
+                    a segurança dos pacientes em risco e a NEXUS encerrou sua missão.
                 </p>
                 <p id="gameover-score"></p>
-                <button class="primary-btn" onclick="restartGame()">
-                    TENTAR NOVAMENTE
-                </button>
-                <button class="secondary-btn" onclick="showScreen('credits')">
-                    VER CRÉDITOS
-                </button>
-                <button class="secondary-btn" onclick="showScreen('menu')">
-                    MENU INICIAL
-                </button>
+                <button class="primary-btn" onclick="restartGame()">TENTAR NOVAMENTE</button>
+                <button class="secondary-btn" onclick="showScreen('credits')">VER CRÉDITOS</button>
+                <button class="secondary-btn" onclick="showScreen('menu')">MENU INICIAL</button>
             </div>
         </section>
 
