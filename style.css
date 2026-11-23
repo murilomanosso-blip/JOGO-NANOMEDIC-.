@@ -351,6 +351,61 @@ body.video-intro-active #game {
     margin-bottom: 18px;
 }
 
+.player-panel {
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.player-panel form {
+    display: grid;
+    gap: 12px;
+}
+
+.player-panel label {
+    color: var(--blue-light);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: left;
+}
+
+.player-panel input {
+    width: 100%;
+    padding: 16px 18px;
+    color: var(--text);
+    background: #071426;
+    border: 1px solid #60748f;
+    border-radius: 9px;
+    font: 600 16px 'Inter', sans-serif;
+}
+
+.player-panel input:focus {
+    border-color: var(--blue);
+    outline: 3px solid #4da3ff33;
+}
+
+.player-panel .primary-btn,
+.player-panel .secondary-btn {
+    max-width: none;
+    margin: 4px 0 0;
+}
+
+.player-error {
+    min-height: 22px;
+    margin: 0;
+    color: #ff8f72;
+    font-size: 13px;
+    text-align: left;
+}
+
+.player-display {
+    margin: -10px 0 0;
+    color: var(--blue-light);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
 .intro-scenes {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1413,6 +1468,26 @@ button:disabled {
     display: flex;
     gap: 12px;
     margin-top: 20px;
+}
+
+.branch-choice {
+    margin: 18px 0 8px;
+    padding: 16px;
+    border: 1px solid #4da3ff55;
+    border-radius: 12px;
+    background: #4da3ff12;
+}
+
+.branch-choice p {
+    margin: 0 0 10px;
+    text-align: center;
+    color: var(--blue-light);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+}
+
+.branch-choice button {
+    max-width: 100%;
 }
 
 .navigation button {

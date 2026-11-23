@@ -319,6 +319,100 @@ let totalCorrect = 0;
 let consecutiveErrors = 0;
 let robotResponseTimer;
 let robotTipPinned = false;
+let selectedBranch = "";
+let advanceTimer;
+let playerName = "";
+
+const branchPhases = {
+    seguranca: {
+        3: {
+            title: "O acesso seguro à telemedicina",
+            story: "Na Rota Segurança, o serviço remoto é criado com autenticação forte, orientação clara e integração aos profissionais da região.",
+            sceneLabel: "UNIDADE REMOTA",
+            sceneTechnology: "TELEMEDICINA PROTEGIDA"
+        },
+        4: {
+            title: "O incidente sob controle",
+            story: "Na Rota Segurança, você coordena a contenção de um vazamento e precisa assegurar transparência sem expor ainda mais dados sensíveis.",
+            sceneLabel: "CENTRO DE RESPOSTA",
+            sceneTechnology: "CONTENÇÃO DE INCIDENTES"
+        },
+        5: {
+            title: "O limite dos aplicativos",
+            story: "Na Rota Segurança, os alertas digitais são usados com limites claros para orientar pacientes sem substituir o acompanhamento médico.",
+            sceneLabel: "SETOR DE EDUCAÇÃO DIGITAL",
+            sceneTechnology: "ALERTA RESPONSÁVEL"
+        },
+        6: {
+            title: "O acesso protegido",
+            story: "Na Rota Segurança, você precisa ampliar o uso dos equipamentos sem criar exceções que coloquem dados ou pacientes em risco.",
+            sceneLabel: "REDE DE ACESSO SEGURO",
+            sceneTechnology: "PROTEÇÃO E ACESSIBILIDADE"
+        },
+        7: {
+            title: "A auditoria da inteligência artificial",
+            story: "Na Rota Segurança, a equipe exige auditorias independentes antes de continuar o uso do sistema com dados sensíveis.",
+            sceneLabel: "AUDITORIA INDEPENDENTE",
+            sceneTechnology: "VERIFICAÇÃO DE VIÉS"
+        },
+        8: {
+            title: "A autonomia humana preservada",
+            story: "Na Rota Segurança, o projeto mundial só poderá continuar se profissionais puderem revisar e interromper qualquer decisão da IA.",
+            sceneLabel: "CENTRAL DE SUPERVISÃO",
+            sceneTechnology: "CONTROLE HUMANO"
+        },
+        9: {
+            title: "O futuro humano da NEXUS",
+            story: "Na Rota Segurança, você apresenta o projeto final com proteção de dados, supervisão humana e responsabilidade médica.",
+            sceneLabel: "CONSELHO FINAL NEXUS",
+            sceneTechnology: "FUTURO RESPONSÁVEL"
+        }
+    },
+    inovacao: {
+        3: {
+            title: "Telemedicina para todos",
+            story: "Na Rota Inovação, o projeto precisa chegar a comunidades afastadas com equipamentos simples e atendimento integrado.",
+            sceneLabel: "LABORATÓRIO REGIONAL",
+            sceneTechnology: "ACESSO EM ESCALA"
+        },
+        4: {
+            title: "A resposta transparente",
+            story: "Na Rota Inovação, você cria um canal público de incidentes para recuperar a confiança enquanto corrige o vazamento.",
+            sceneLabel: "CENTRO DE TRANSPARÊNCIA",
+            sceneTechnology: "CONFIANÇA DIGITAL"
+        },
+        5: {
+            title: "Aplicativos mais úteis",
+            story: "Na Rota Inovação, a equipe transforma aplicativos em aliados da prevenção sem substituir a consulta profissional.",
+            sceneLabel: "LABORATÓRIO DE APLICATIVOS",
+            sceneTechnology: "MONITORAMENTO INTELIGENTE"
+        },
+        6: {
+            title: "Tecnologia acessível em escala",
+            story: "Na Rota Inovação, você procura reduzir custos e formar parcerias para levar equipamentos avançados a mais regiões.",
+            sceneLabel: "CENTRO DE PRODUÇÃO",
+            sceneTechnology: "ESCALA ACESSÍVEL"
+        },
+        7: {
+            title: "A IA justa em evolução",
+            story: "Na Rota Inovação, o sistema deve melhorar continuamente com dados diversos, correções transparentes e supervisão.",
+            sceneLabel: "LABORATÓRIO DE JUSTIÇA",
+            sceneTechnology: "IA EM EVOLUÇÃO"
+        },
+        8: {
+            title: "Um sistema mundial colaborativo",
+            story: "Na Rota Inovação, o projeto mundial combina inteligência artificial e profissionais em uma rede responsável.",
+            sceneLabel: "NÚCLEO GLOBAL",
+            sceneTechnology: "SAÚDE COLABORATIVA"
+        },
+        9: {
+            title: "O futuro inovador da NEXUS",
+            story: "Na Rota Inovação, você entrega um projeto mundial acessível, validado e acompanhado por profissionais.",
+            sceneLabel: "CONSELHO GLOBAL NEXUS",
+            sceneTechnology: "INOVAÇÃO COLABORATIVA"
+        }
+    }
+};
 
 
 // ==========================================
@@ -338,9 +432,19 @@ function startIntro() {
     showScreen("intro");
 }
 
+function openPlayerSetup() {
+    const input = document.getElementById("player-name");
+    input.value = playerName;
+    document.getElementById("player-error").textContent = "";
+    showScreen("player");
+    requestAnimationFrame(() => input.focus());
+}
+
 function resetGame() {
     clearTimeout(robotResponseTimer);
+    clearTimeout(advanceTimer);
     robotResponseTimer = undefined;
+    advanceTimer = undefined;
     document.querySelector(".robot").classList.remove("robot-happy", "robot-sad");
 
     currentQuestion = 0;
@@ -350,6 +454,11 @@ function resetGame() {
     totalErrors = 0;
     totalCorrect = 0;
     consecutiveErrors = 0;
+    selectedBranch = "";
+    document.getElementById("branch-choice").hidden = true;
+    document.querySelectorAll("#branch-choice button").forEach(button => {
+        button.disabled = false;
+    });
 }
 
 function beginGame() {
@@ -357,6 +466,25 @@ function beginGame() {
 
     showScreen("quiz");
     renderQuestion(false);
+}
+
+function submitPlayerName(event) {
+    event.preventDefault();
+
+    const input = document.getElementById("player-name");
+    const error = document.getElementById("player-error");
+    playerName = input.value.trim();
+
+    if (playerName.length < 2) {
+        error.textContent = "Digite um nome com pelo menos 2 caracteres.";
+        input.focus();
+        return;
+    }
+
+    error.textContent = "";
+    document.getElementById("player-display").textContent =
+        `JOGADOR/MÉDICO: ${playerName}`;
+    beginGame();
 }
 
 
@@ -451,7 +579,13 @@ function calculateStats(throughIndex = questions.length - 1) {
 
 function renderQuestion(revisit = false) {
 
-    const question = questions[currentQuestion];
+    const baseQuestion = questions[currentQuestion];
+    const branchQuestion = selectedBranch
+        ? branchPhases[selectedBranch]?.[currentQuestion]
+        : undefined;
+    const question = branchQuestion
+        ? { ...baseQuestion, ...branchQuestion }
+        : baseQuestion;
     hideScenePopups();
 
     // Ao revisitar uma pergunta, as alternativas mudam de posição.
@@ -526,6 +660,22 @@ function renderQuestion(revisit = false) {
     const answerArea = document.getElementById("answers");
 
     answerArea.innerHTML = "";
+    const branchChoice = document.getElementById("branch-choice");
+    branchChoice.hidden = !(currentQuestion === 3 && !selectedBranch);
+    document.querySelectorAll("#branch-choice button").forEach(button => {
+        button.disabled = false;
+    });
+
+    if (currentQuestion === 3) {
+        answerArea.hidden = true;
+        document.getElementById("feedback").textContent = "";
+        document.getElementById("feedback").className = "feedback";
+        document.getElementById("back-btn").disabled = false;
+        document.getElementById("next-btn").disabled = true;
+        return;
+    }
+
+    answerArea.hidden = false;
 
     options.forEach((option, index) => {
 
@@ -540,6 +690,7 @@ function renderQuestion(revisit = false) {
             button.classList.add("selected");
         }
 
+        button.disabled = Boolean(currentSelection);
         button.onclick = () => selectAnswer(option.id);
 
         answerArea.appendChild(button);
@@ -549,7 +700,7 @@ function renderQuestion(revisit = false) {
         currentQuestion === 0;
 
     document.getElementById("next-btn").disabled =
-        !currentSelection;
+        !currentSelection || (currentQuestion === 3 && !selectedBranch);
 
     const feedback = document.getElementById("feedback");
 
@@ -567,6 +718,7 @@ function renderQuestion(revisit = false) {
 // ==========================================
 
 function selectAnswer(optionId) {
+    if (answers[currentQuestion]) return;
 
     answers[currentQuestion] = optionId;
 
@@ -595,6 +747,22 @@ function selectAnswer(optionId) {
         return;
     }
 
+    renderQuestion(false);
+
+    clearTimeout(advanceTimer);
+    advanceTimer = setTimeout(() => {
+        advanceTimer = undefined;
+        nextQuestion();
+    }, 1200);
+}
+
+function chooseBranch(branch) {
+    selectedBranch = branch;
+    document.getElementById("branch-choice").hidden = true;
+    document.querySelectorAll("#branch-choice button").forEach(button => {
+        button.disabled = true;
+    });
+    currentQuestion++;
     renderQuestion(false);
 }
 
@@ -640,9 +808,13 @@ function showFeedback(optionId) {
 // ==========================================
 
 function previousQuestion() {
+    clearTimeout(advanceTimer);
+    advanceTimer = undefined;
 
     if (currentQuestion > 0) {
-
+        if (currentQuestion === 4) {
+            selectedBranch = "";
+        }
         currentQuestion--;
 
         renderQuestion(true);
@@ -655,6 +827,8 @@ function previousQuestion() {
 // ==========================================
 
 function nextQuestion() {
+    clearTimeout(advanceTimer);
+    advanceTimer = undefined;
 
     if (!answers[currentQuestion]) return;
 
@@ -772,6 +946,8 @@ function restartGame() {
 
 
 function initializeSceneInteractions() {
+    document.getElementById("player-form").addEventListener("submit", submitPlayerName);
+
     document.querySelectorAll(".curiosity-trigger").forEach(trigger => {
         trigger.addEventListener("click", () => {
             showCuriosity(Number(trigger.dataset.curiosityIndex));

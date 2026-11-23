@@ -85,7 +85,7 @@
             <div class="panel">
                 <div class="tag">MANUAL DO JOGADOR</div>
                 <h2>Como jogar?</h2>
-                <p>Você será Lucas, um jovem que precisa tomar decisões importantes dentro de uma empresa de tecnologia médica.</p>
+                <p>Você assumirá o papel de um profissional responsável por tomar decisões importantes dentro da NEXUS.</p>
                 <ul>
                     <li>O jogo possui 10 fases.</li>
                     <li>Cada fase acontece em um setor diferente do hospital tecnológico.</li>
@@ -139,17 +139,37 @@
                             <path d="M22 104h136M82 34h16" stroke="#4da3ff" stroke-width="4" stroke-linecap="round"/>
                             <path d="M27 27h19m-9-9v18" stroke="#55f4c3" stroke-width="3" stroke-linecap="round"/>
                         </svg>
-                        <h3>A CHEGADA DE LUCAS</h3>
-                        <p>Lucas, 19 anos, começa seu primeiro dia na NEXUS e encontra decisões difíceis.</p>
+                        <h3>A CHEGADA DO NOVO MÉDICO</h3>
+                        <p>O novo profissional começa seu primeiro dia na NEXUS e encontra decisões difíceis.</p>
                     </article>
                 </div>
                 <p class="highlight">
                     Dez decisões. Três possíveis destinos.
                     O futuro da humanidade está em suas mãos.
                 </p>
-                <button class="primary-btn" onclick="beginGame()">
+                <button class="primary-btn" onclick="openPlayerSetup()">
                     ENTRAR NA NEXUS →
                 </button>
+            </div>
+        </section>
+
+        <!-- IDENTIFICAÇÃO DO JOGADOR -->
+        <section id="player" class="screen">
+            <div class="panel player-panel">
+                <div class="tag">IDENTIFICAÇÃO NEXUS</div>
+                <h2>Como você quer ser chamado?</h2>
+                <p>Digite o nome do jogador ou médico que assumirá a missão.</p>
+                <form id="player-form" autocomplete="off">
+                    <label for="player-name">Nome do jogador/médico</label>
+                    <input id="player-name" name="player-name" type="text"
+                        maxlength="24" placeholder="Ex.: Dra. Marina"
+                        aria-describedby="player-error">
+                    <p id="player-error" class="player-error" role="alert" aria-live="polite"></p>
+                    <button class="primary-btn" type="submit">COMEÇAR A MISSÃO</button>
+                    <button class="secondary-btn" type="button" onclick="showScreen('intro')">
+                        VOLTAR À INTRODUÇÃO
+                    </button>
+                </form>
             </div>
         </section>
 
@@ -159,6 +179,7 @@
                 <div>
                     <div class="tag">MISSÃO NEXUS</div>
                     <h2 id="phase-title">FASE 01</h2>
+                    <p id="player-display" class="player-display"></p>
                 </div>
                 <div class="stats">
                     <span id="score">Acertos: 0</span>
@@ -244,6 +265,16 @@
                     <div id="answers" class="answers"></div>
 
                     <div id="feedback" class="feedback" aria-live="polite"></div>
+
+                    <div id="branch-choice" class="branch-choice" hidden>
+                        <p>Escolha o caminho da missão a partir da próxima fase:</p>
+                        <button class="primary-btn" type="button" onclick="chooseBranch('seguranca')">
+                            ROTA SEGURANÇA
+                        </button>
+                        <button class="secondary-btn" type="button" onclick="chooseBranch('inovacao')">
+                            ROTA INOVAÇÃO
+                        </button>
+                    </div>
 
                     <div class="navigation">
                         <button class="secondary-btn" id="back-btn" onclick="previousQuestion()">
