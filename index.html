@@ -91,10 +91,10 @@
                     <li>Cada fase acontece em um setor diferente do hospital tecnológico.</li>
                     <li>Cada fase possui 3 alternativas.</li>
                     <li>Apenas uma alternativa é a mais responsável.</li>
-                    <li>Você pode voltar e revisar suas respostas.</li>
-                    <li>Três erros consecutivos causam Game Over.</li>
-                    <li>Um acerto interrompe a sequência de erros.</li>
-                    <li>Complete todas as fases sem cometer três erros seguidos para descobrir seu final.</li>
+                    <li>Você pode voltar e revisar respostas já selecionadas.</li>
+                    <li>Na primeira fase, escolha a Rota Segurança ou a Rota Inovação para definir a história.</li>
+                    <li>Uma resposta incorreta causa Game Over.</li>
+                    <li>Acerte todas as fases para descobrir seu final.</li>
                     <li>Com 8 a 10 acertos: final bom. Com 5 a 7: final médio. Com 0 a 4: final ruim.</li>
                 </ul>
                 <button class="primary-btn" onclick="startIntro()">ENTENDI, COMEÇAR</button>
@@ -183,7 +183,7 @@
                 </div>
                 <div class="stats">
                     <span id="score">Acertos: 0</span>
-                    <span id="mistakes">Erros seguidos: 0/3</span>
+                    <span id="mistakes">Erros: 0/1</span>
                 </div>
             </div>
 
@@ -351,8 +351,8 @@
                 <div class="tag">SISTEMA NEXUS INTERROMPIDO</div>
                 <h1 class="danger">GAME OVER</h1>
                 <p>
-                    Você cometeu três erros consecutivos. Suas decisões colocaram
-                    a segurança dos pacientes em risco e a NEXUS encerrou sua missão.
+                    Você errou uma resposta. Suas decisões colocaram a segurança
+                    dos pacientes em risco e a NEXUS encerrou sua missão.
                 </p>
                 <p id="gameover-score"></p>
                 <button class="primary-btn" onclick="restartGame()">TENTAR NOVAMENTE</button>

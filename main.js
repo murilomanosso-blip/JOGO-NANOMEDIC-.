@@ -316,7 +316,6 @@ let displayedOptions = {};
 let currentSelection = null;
 let totalErrors = 0;
 let totalCorrect = 0;
-let consecutiveErrors = 0;
 let robotResponseTimer;
 let robotTipPinned = false;
 let selectedBranch = "";
@@ -325,6 +324,18 @@ let playerName = "";
 
 const branchPhases = {
     seguranca: {
+        1: {
+            title: "A pulseira inteligente segura",
+            story: "Na Rota Segurança, você começa revisando a pulseira inteligente e as regras para proteger os dados de saúde dos usuários.",
+            sceneLabel: "CENTRAL DE PRIVACIDADE",
+            sceneTechnology: "DADOS PROTEGIDOS"
+        },
+        2: {
+            title: "Robôs que apoiam profissionais",
+            story: "Na Rota Segurança, a equipe define limites para que os robôs ajudem no hospital sem substituir o cuidado humano.",
+            sceneLabel: "UNIDADE DE ROBÓTICA",
+            sceneTechnology: "AUTOMAÇÃO RESPONSÁVEL"
+        },
         3: {
             title: "O acesso seguro à telemedicina",
             story: "Na Rota Segurança, o serviço remoto é criado com autenticação forte, orientação clara e integração aos profissionais da região.",
@@ -369,6 +380,18 @@ const branchPhases = {
         }
     },
     inovacao: {
+        1: {
+            title: "A pulseira inteligente inovadora",
+            story: "Na Rota Inovação, você explora como a pulseira pode apoiar a saúde sem abrir mão da transparência e da privacidade.",
+            sceneLabel: "LABORATÓRIO DE DISPOSITIVOS",
+            sceneTechnology: "SAÚDE CONECTADA"
+        },
+        2: {
+            title: "Robôs colaborativos",
+            story: "Na Rota Inovação, você planeja como robôs podem colaborar com as equipes e ampliar a capacidade de atendimento.",
+            sceneLabel: "LABORATÓRIO DE ROBÓTICA",
+            sceneTechnology: "CUIDADO COLABORATIVO"
+        },
         3: {
             title: "Telemedicina para todos",
             story: "Na Rota Inovação, o projeto precisa chegar a comunidades afastadas com equipamentos simples e atendimento integrado.",
@@ -453,7 +476,6 @@ function resetGame() {
     currentSelection = null;
     totalErrors = 0;
     totalCorrect = 0;
-    consecutiveErrors = 0;
     selectedBranch = "";
     document.getElementById("branch-choice").hidden = true;
     document.querySelectorAll("#branch-choice button").forEach(button => {
@@ -549,7 +571,6 @@ function hideScenePopups() {
 function calculateStats(throughIndex = questions.length - 1) {
     totalCorrect = 0;
     totalErrors = 0;
-    consecutiveErrors = 0;
 
     for (let i = 0; i <= throughIndex; i++) {
         const selectedId = answers[i];
@@ -564,10 +585,8 @@ function calculateStats(throughIndex = questions.length - 1) {
 
         if (selected && selected.correct) {
             totalCorrect++;
-            consecutiveErrors = 0;
         } else if (selected) {
             totalErrors++;
-            consecutiveErrors++;
         }
     }
 }
@@ -603,9 +622,13 @@ function renderQuestion(revisit = false) {
     document.getElementById("phase-number").textContent =
         `FASE ${currentQuestion + 1} / 10`;
 
-    document.getElementById("question-title").textContent = question.title;
-
-    document.getElementById("question-story").textContent = question.story;
+    const choosingBranch = currentQuestion === 0 && !selectedBranch;
+    document.getElementById("question-title").textContent = choosingBranch
+        ? "Escolha o caminho da missão"
+        : question.title;
+    document.getElementById("question-story").textContent = choosingBranch
+        ? "Sua escolha define a história a partir da próxima fase. Selecione uma rota para iniciar."
+        : question.story;
 
     const scene = document.getElementById("mission-scene");
     const phase = String(currentQuestion + 1);
@@ -655,22 +678,22 @@ function renderQuestion(revisit = false) {
         `Acertos: ${totalCorrect}`;
 
     document.getElementById("mistakes").textContent =
-        `Erros seguidos: ${consecutiveErrors}/3`;
+        `Erros: ${totalErrors}/1`;
 
     const answerArea = document.getElementById("answers");
 
     answerArea.innerHTML = "";
     const branchChoice = document.getElementById("branch-choice");
-    branchChoice.hidden = !(currentQuestion === 3 && !selectedBranch);
+    branchChoice.hidden = !choosingBranch;
     document.querySelectorAll("#branch-choice button").forEach(button => {
         button.disabled = false;
     });
 
-    if (currentQuestion === 3) {
+    if (choosingBranch) {
         answerArea.hidden = true;
         document.getElementById("feedback").textContent = "";
         document.getElementById("feedback").className = "feedback";
-        document.getElementById("back-btn").disabled = false;
+        document.getElementById("back-btn").disabled = true;
         document.getElementById("next-btn").disabled = true;
         return;
     }
@@ -700,7 +723,7 @@ function renderQuestion(revisit = false) {
         currentQuestion === 0;
 
     document.getElementById("next-btn").disabled =
-        !currentSelection || (currentQuestion === 3 && !selectedBranch);
+        !currentSelection;
 
     const feedback = document.getElementById("feedback");
 
@@ -729,7 +752,7 @@ function selectAnswer(optionId) {
         option => option.id === optionId
     );
     document.getElementById("mistakes").textContent =
-        `Erros seguidos: ${consecutiveErrors}/3`;
+        `Erros: ${totalErrors}/1`;
     const responseClass = selectedOption.correct ? "robot-happy" : "robot-sad";
 
     robot.classList.remove("robot-happy", "robot-sad");
@@ -742,7 +765,7 @@ function selectAnswer(optionId) {
     }, 1000);
     showAnswerEffect(selectedOption.correct);
 
-    if (consecutiveErrors >= 3) {
+    if (!selectedOption.correct) {
         showGameOver();
         return;
     }
@@ -757,16 +780,19 @@ function selectAnswer(optionId) {
 }
 
 function chooseBranch(branch) {
+    if (currentQuestion !== 0 || selectedBranch || !branchPhases[branch]) return;
+
     selectedBranch = branch;
     document.getElementById("branch-choice").hidden = true;
     document.querySelectorAll("#branch-choice button").forEach(button => {
         button.disabled = true;
     });
-    currentQuestion++;
     renderQuestion(false);
 }
 
 function showGameOver() {
+    clearTimeout(advanceTimer);
+    advanceTimer = undefined;
     document.getElementById("gameover-score").textContent =
         `Acertos até o momento: ${totalCorrect} / 10`;
     showScreen("gameover");
@@ -812,7 +838,7 @@ function previousQuestion() {
     advanceTimer = undefined;
 
     if (currentQuestion > 0) {
-        if (currentQuestion === 4) {
+        if (currentQuestion === 1) {
             selectedBranch = "";
         }
         currentQuestion--;
@@ -834,7 +860,7 @@ function nextQuestion() {
 
     calculateStats(currentQuestion);
 
-    if (consecutiveErrors >= 3) {
+    if (totalErrors > 0) {
         showGameOver();
         return;
     }
@@ -939,7 +965,6 @@ function restartGame() {
     currentSelection = null;
     totalErrors = 0;
     totalCorrect = 0;
-    consecutiveErrors = 0;
 
     startIntro();
 }
